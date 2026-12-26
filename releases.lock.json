@@ -1,0 +1,42 @@
+{
+  "2.52.1": {
+    "gcsim_darwin_amd64": "a0cf2ae74cc80f6ef8027fe38c90ffb7699ea582096786de109fdddb5bccec0b",
+    "gcsim_darwin_arm64": "87c71a668385045bbc82018226a1cd2e41793341c9add2bbf1cbef88f8607b47",
+    "gcsim_linux_amd64": "4791935c078e2db61735dac835305438af15258a82465a23b115faa073cd6025",
+    "gcsim_linux_arm64": "227e3442c798b3141ca8dccf6c35a229fb24922a14a842e326b098279d7c0fb3",
+    "gcsim_windows_amd64.exe": "527c42d45b77d367e90916748138a5f742a96b3261296fd796833b6e55a4c44d",
+    "gcsim_windows_arm64.exe": "f21b4130a33809037e0e6406391e23721c77ad6f4b8b1238f04a8e4d44970d5d"
+  },
+  "2.52.0": {
+    "gcsim_darwin_amd64": "5f52e251e8d611db8cca4a31c6ca0accfe7c7ae44566c0cc1c3a1504bc8470b6",
+    "gcsim_darwin_arm64": "8c6c8a523a89e2eca8f02cebd69b369f66952a6002853aa428372e504e476ded",
+    "gcsim_linux_amd64": "d7d2f38f0d0c0444a061aabf7c5225f240166e7ff3c5a5bde43857a08ea33484",
+    "gcsim_linux_arm64": "f423df80deb9590645a0faa572e44549b7a8eb46f09d71ec6bc9290ac6cad46a",
+    "gcsim_windows_amd64.exe": "9633569fe9fcfc5164fe3fab75c094cb7681bd0901c60303ac480b12ebb331b2",
+    "gcsim_windows_arm64.exe": "8e4a6699300359deb2fc10c0102b506e946db1b3fd4da25ae7ff7f4278bf802e"
+  },
+  "2.51.0": {
+    "gcsim_darwin_amd64": "4a48102b17180d34a67f2d41f4616a9a01805dd6b0d5c151079470f842fd4e39",
+    "gcsim_darwin_arm64": "051be10a4effed3a08d51b826a2a5d839d6b55c69155f4ed6066da77c67c1035",
+    "gcsim_linux_amd64": "ec28ca8bc7f58032298f95391bf771f53a4405082220cba50122a80492ca0c64",
+    "gcsim_linux_arm64": "77c9b3414f91e05e242636ec1606d1b1ff84fd35b9f3ae5d4492db521971e4d1",
+    "gcsim_windows_amd64.exe": "64177dc4666be168dfe2a33315f839b352a3c1f7099ce6e93980dcd2bdca3f48",
+    "gcsim_windows_arm64.exe": "70943e748d268778f4ecd70669e76e932e9254a270c0442b69ef23d2682643f5"
+  },
+  "2.49.0": {
+    "gcsim_darwin_amd64": "259fe05e86603fc7e31ce10ad9bc74b5c0df342ea1732b4e995be42f8fd28e05",
+    "gcsim_darwin_arm64": "d6e266f2feac96616bb3db6635ba3022061543e3be4b943f40bca9ef24add8ea",
+    "gcsim_linux_amd64": "3c70deb948cda103d99d9dc878d3f51232ada20ecbcd0ef37f02069fe0def5b4",
+    "gcsim_linux_arm64": "5bc801422953540ac5d9034a7f90b31b6c207188394298264a59f303b7b87465",
+    "gcsim_windows_amd64.exe": "cf9ea75928f61947438e62a581393315352fb36fbdaae34856a8fbeb144801aa",
+    "gcsim_windows_arm64.exe": "4ce0cf82fbeb4ef73e68cb0d97ef2d30ca9ee5106e47a1320e816f381c2c7608"
+  },
+  "2.48.8": {
+    "gcsim_darwin_amd64": "4cde19033ea5129415020e306bed2aa2cdcfcb8a93d6a28efff53975dcd7c7f5",
+    "gcsim_darwin_arm64": "33efa12af521c88a4e9de38f9af7cf63fc757ecbcc283c3c1a4adacc82cf7578",
+    "gcsim_linux_amd64": "82123df916d3c006b8abc0a9f6dbe999ce7db552555b7ecef7f0c3558c70476c",
+    "gcsim_linux_arm64": "5f29a31fad0b8ce466af1b2344ed4453d705fffee8a77b4b6a772b2fb7a11091",
+    "gcsim_windows_amd64.exe": "e8017c594cc5f887bf4b0a2d64d679488f0f5ca558c378b83938bbbe894d6dae",
+    "gcsim_windows_arm64.exe": "dd3ea1f307952fd0c210c5382a3a3b4b9a2f15e845949356ee6297a7103539e2"
+  }
+}

@@ -1,0 +1,10 @@
+.runtime/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.env
+out/
+*.pyc
+*.log
+report.html

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="对照五个 gcsim 版本的 24 个战斗场景，逐帧复核命中、增益与伤害。Compare frame-level combat regressions across five gcsim releases.">
+  <meta name="color-scheme" content="light">
+  <title>Rotation Check · 战斗数值回归</title>
+  <style>__STYLE__</style>
+</head>
+<body>
+  <header class="topbar">
+    <nav>
+      <a class="brand" href="?" aria-label="Rotation Check">
+        <svg width="29" height="26" viewBox="0 0 29 26" fill="none" aria-hidden="true">
+          <path d="M1 2h11L5 13l7 11H1M28 2H17l7 11-7 11h11" stroke="currentColor" stroke-width="2.5"/>
+          <path fill="#FFB444" d="M14.5 5.5 19 13l-4.5 7.5L10 13z"/>
+        </svg>
+        Rotation Check
+      </a>
+      <span id="mode"></span>
+      <div class="navright">
+        <button id="film" hidden><svg width="13" height="15" viewBox="0 0 13 15" aria-hidden="true"><path d="M1 1v13l11-6.5Z" fill="currentColor"/></svg><span data-t="watch"></span></button>
+        <a class="git" href="https://github.com/ALTERLK/rotation-check" rel="noopener" target="_blank">GitHub ↗</a>
+        <div class="lang"><button id="zh" lang="zh-CN">中文</button><span>/</span><button id="en" lang="en">EN</button></div>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <aside>
+      <div class="asideTitle between"><strong data-t="library"></strong><span id="count"></span></div>
+      <div id="cases"></div>
+      <div class="asidefoot"><a href="#overview" data-t="overview"></a><span id="stats"></span></div>
+    </aside>
+    <div class="workspace">
+      <section class="compare" id="compare">
+        <div class="between context"><span id="gtitle"></span><a id="source" target="_blank" rel="noopener"></a></div>
+        <h1 id="title" aria-live="polite"></h1>
+        <p class="rule" id="rule"></p>
+        <div id="timeline">
+          <div class="between framebar"><b data-t="timeline"></b>
+            <span id="instructions" data-t="choose"></span>
+            <div class="step"><button id="prev" aria-label="上一个命中">‹</button><output id="readout"></output><button id="next" aria-label="下一个命中">›</button></div>
+          </div>
+          <div id="wave"></div>
+          <div id="events"></div>
+        </div>
+        <div class="between detailhead">
+          <h2 id="selection"></h2>
+          <div class="versions"><select id="old"></select><button id="swap">⇄</button><select id="new"></select></div>
+        </div>
+        <div id="detail"></div>
+        <div id="meaning" aria-live="polite"></div>
+        <div class="between trail"><div id="reference"></div><button id="more" aria-controls="raw" aria-expanded="false"></button></div>
+        <div id="raw" hidden><div class="pair">
+          <div><h3 data-t="input"></h3><pre id="config"></pre></div>
+          <div><h3 data-t="evidence"></h3><div id="receipts"></div></div>
+        </div></div>
+      </section>
+      <section class="matrix" id="overview">
+        <div class="between"><h2 data-t="matrix"></h2><span class="small" data-t="legend"></span></div>
+        <table id="matrix"></table>
+        <div id="totals"></div>
+      </section>
+    <section id="service" hidden>
+      <div class="between"><h2 data-t="local"></h2><div class="versions"><select id="ver"></select>
+        <button id="run" class="primary" data-t="run"></button></div>
+      </div>
+      <p class="small" data-t="history"></p><p id="notice" aria-live="polite"></p>
+      <div id="runs"></div><div id="review"></div>
+    </section>
+    <footer><span data-t="note"></span><a href="https://github.com/genshinsim/gcsim" target="_blank" rel="noopener">gcsim ↗</a></footer>
+    </div>
+  </main>
+  <dialog id="player"><div class="between"><b data-t="watch"></b><button id="close">✕</button></div><video controls playsinline muted preload="none"></video></dialog>
+  <script type="application/json" id="dataset">__MATRIX__</script>
+  <script>
+    const offline = __OFFLINE__;
+    __TEXT__
+    __SCRIPT__
+  </script>
+</body>
+</html>

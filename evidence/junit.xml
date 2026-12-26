@@ -1,0 +1,237 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites><testsuite name="gcsim.2.48.8" tests="24" failures="14"><testcase classname="yanfei" name="Y1 开大，切人后立即切回重击"><failure message="切回后重击增伤与未开大相差 +51.8 个百分点，预期为 0">Frame 176
+options iteration=1 duration=10 workers=1;
+yanfei char lvl=90/90 cons=0 talent=9,9,9;
+yanfei add weapon="apprenticesnotes" refine=1 lvl=90/90;
+yanfei add stats cr=-0.05 ;
+venti char lvl=90/90 cons=0 talent=9,9,9;
+venti add weapon="huntersbow" refine=1 lvl=90/90;
+venti add stats cr=-0.05 ;
+target lvl=100 resist=0.1;
+active yanfei;
+yanfei burst; venti attack; yanfei charge;
+</failure></testcase><testcase classname="yanfei" name="Y2 开大，切人后等 150 帧再切回"><failure message="切回后重击增伤与未开大相差 +51.8 个百分点，预期为 0">Frame 293
+options iteration=1 duration=10 workers=1;
+yanfei char lvl=90/90 cons=0 talent=9,9,9;
+yanfei add weapon="apprenticesnotes" refine=1 lvl=90/90;
+yanfei add stats cr=-0.05 ;
+venti char lvl=90/90 cons=0 talent=9,9,9;
+venti add weapon="huntersbow" refine=1 lvl=90/90;
+venti add stats cr=-0.05 ;
+target lvl=100 resist=0.1;
+active yanfei;
+yanfei burst; venti attack; wait(150); yanfei charge;
+</failure></testcase><testcase classname="yanfei" name="Y3 开大，切人后等 360 帧再切回"><failure message="切回后重击增伤与未开大相差 +51.8 个百分点，预期为 0">Frame 503
+options iteration=1 duration=10 workers=1;
+yanfei char lvl=90/90 cons=0 talent=9,9,9;
+yanfei add weapon="apprenticesnotes" refine=1 lvl=90/90;
+yanfei add stats cr=-0.05 ;
+venti char lvl=90/90 cons=0 talent=9,9,9;
+venti add weapon="huntersbow" refine=1 lvl=90/90;
+venti add stats cr=-0.05 ;
+target lvl=100 resist=0.1;
+active yanfei;
+yanfei burst; venti attack; wait(360); yanfei charge;
+</failure></testcase><testcase classname="yanfei" name="Y4 未开大，切人后重击" /><testcase classname="yanfei" name="Y5 开大留场，等 150 帧后重击" /><testcase classname="yanfei" name="Y6 开大留场，等 360 帧后重击" /><testcase classname="zhongli" name="Z1 长按后岩脊立即破碎，天赋 9"><failure message="生成伤害 0 次，共鸣 0 次，预期分别为 1 和 0 次">Frame 49
+options iteration=1 duration=10 workers=1;
+zhongli char lvl=90/90 cons=0 talent=9,9,9;
+zhongli add weapon="beginnersprotector" refine=1 lvl=90/90;
+zhongli add stats cr=-0.05 ;
+target lvl=100 resist=0.1;
+active zhongli;
+zhongli skill[hold_nostele=1];
+</failure></testcase><testcase classname="zhongli" name="Z4 长按后岩脊保留，天赋 9" /><testcase classname="zhongli" name="Z2 长按后岩脊立即破碎，天赋 1"><failure message="生成伤害 0 次，共鸣 0 次，预期分别为 1 和 0 次">Frame 49
+options iteration=1 duration=10 workers=1;
+zhongli char lvl=90/90 cons=0 talent=1,1,1;
+zhongli add weapon="beginnersprotector" refine=1 lvl=90/90;
+zhongli add stats cr=-0.05 ;
+target lvl=100 resist=0.1;
+active zhongli;
+zhongli skill[hold_nostele=1];
+</failure></testcase><testcase classname="zhongli" name="Z5 长按后岩脊保留，天赋 1" /><testcase classname="zhongli" name="Z3 长按后岩脊立即破碎，天赋 6"><failure message="生成伤害 0 次，共鸣 0 次，预期分别为 1 和 0 次">Frame 49
+options iteration=1 duration=10 workers=1;
+zhongli char lvl=90/90 cons=0 talent=6,6,6;
+zhongli add weapon="beginnersprotector" refine=1 lvl=90/90;
+zhongli add stats cr=-0.05 ;
+target lvl=100 resist=0.1;
+active zhongli;
+zhongli skill[hold_nostele=1];
+</failure></testcase><testcase classname="zhongli" name="Z6 长按后岩脊保留，天赋 6" /><testcase classname="venti" name="V1 点按战技，暴击率 0%"><failure message="面板暴击率 0%，1 次命中有 1 次暴击，预期 0 次">Frame 52
+options iteration=1 duration=10 workers=1;
+venti char lvl=90/90 cons=0 talent=9,9,9;
+venti add weapon="huntersbow" refine=1 lvl=90/90;
+venti add stats cr=-0.05 ;
+target lvl=100 resist=0.1;
+active venti;
+venti skill;
+</failure></testcase><testcase classname="venti" name="V4 点按战技，暴击率 100%" /><testcase classname="venti" name="V2 长按战技，暴击率 0%"><failure message="面板暴击率 0%，1 次命中有 1 次暴击，预期 0 次">Frame 75
+options iteration=1 duration=10 workers=1;
+venti char lvl=90/90 cons=0 talent=9,9,9;
+venti add weapon="huntersbow" refine=1 lvl=90/90;
+venti add stats cr=-0.05 ;
+target lvl=100 resist=0.1;
+active venti;
+venti skill[hold=1];
+</failure></testcase><testcase classname="venti" name="V5 长按战技，暴击率 100%" /><testcase classname="venti" name="V3 普通攻击，暴击率 0%" /><testcase classname="venti" name="V6 普通攻击，暴击率 100%" /><testcase classname="illuga" name="I1 点按战技，元素精通 +300"><failure message="相对于基础面板的伤害变化为 +0.00，预期为正">Frame 28
+options iteration=1 duration=10 workers=1;
+illuga char lvl=90/90 cons=0 talent=9,9,9;
+illuga add weapon="beginnersprotector" refine=1 lvl=90/90;
+illuga add stats cr=-0.05 em=300;
+target lvl=100 resist=0.1;
+active illuga;
+illuga skill;
+</failure></testcase><testcase classname="illuga" name="I3 点按战技，防御力 +400"><failure message="相对于基础面板的伤害变化为 +0.00，预期为正">Frame 28
+options iteration=1 duration=10 workers=1;
+illuga char lvl=90/90 cons=0 talent=9,9,9;
+illuga add weapon="beginnersprotector" refine=1 lvl=90/90;
+illuga add stats cr=-0.05 def=400;
+target lvl=100 resist=0.1;
+active illuga;
+illuga skill;
+</failure></testcase><testcase classname="illuga" name="I5 点按战技，基础面板"><failure message="基础面板战技伤害 0.00，预期大于 0">Frame 28
+options iteration=1 duration=10 workers=1;
+illuga char lvl=90/90 cons=0 talent=9,9,9;
+illuga add weapon="beginnersprotector" refine=1 lvl=90/90;
+illuga add stats cr=-0.05 ;
+target lvl=100 resist=0.1;
+active illuga;
+illuga skill;
+</failure></testcase><testcase classname="illuga" name="I2 长按战技，元素精通 +300"><failure message="相对于基础面板的伤害变化为 +0.00，预期为正">Frame 37
+options iteration=1 duration=10 workers=1;
+illuga char lvl=90/90 cons=0 talent=9,9,9;
+illuga add weapon="beginnersprotector" refine=1 lvl=90/90;
+illuga add stats cr=-0.05 em=300;
+target lvl=100 resist=0.1;
+active illuga;
+illuga skill[hold=1];
+</failure></testcase><testcase classname="illuga" name="I4 长按战技，防御力 +400"><failure message="相对于基础面板的伤害变化为 +0.00，预期为正">Frame 37
+options iteration=1 duration=10 workers=1;
+illuga char lvl=90/90 cons=0 talent=9,9,9;
+illuga add weapon="beginnersprotector" refine=1 lvl=90/90;
+illuga add stats cr=-0.05 def=400;
+target lvl=100 resist=0.1;
+active illuga;
+illuga skill[hold=1];
+</failure></testcase><testcase classname="illuga" name="I6 长按战技，基础面板"><failure message="基础面板战技伤害 0.00，预期大于 0">Frame 37
+options iteration=1 duration=10 workers=1;
+illuga char lvl=90/90 cons=0 talent=9,9,9;
+illuga add weapon="beginnersprotector" refine=1 lvl=90/90;
+illuga add stats cr=-0.05 ;
+target lvl=100 resist=0.1;
+active illuga;
+illuga skill[hold=1];
+</failure></testcase></testsuite><testsuite name="gcsim.2.49.0" tests="24" failures="6"><testcase classname="yanfei" name="Y1 开大，切人后立即切回重击"><failure message="切回后重击增伤与未开大相差 +51.8 个百分点，预期为 0">Frame 176
+options iteration=1 duration=10 workers=1;
+yanfei char lvl=90/90 cons=0 talent=9,9,9;
+yanfei add weapon="apprenticesnotes" refine=1 lvl=90/90;
+yanfei add stats cr=-0.05 ;
+venti char lvl=90/90 cons=0 talent=9,9,9;
+venti add weapon="huntersbow" refine=1 lvl=90/90;
+venti add stats cr=-0.05 ;
+target lvl=100 resist=0.1;
+active yanfei;
+yanfei burst; venti attack; yanfei charge;
+</failure></testcase><testcase classname="yanfei" name="Y2 开大，切人后等 150 帧再切回"><failure message="切回后重击增伤与未开大相差 +51.8 个百分点，预期为 0">Frame 293
+options iteration=1 duration=10 workers=1;
+yanfei char lvl=90/90 cons=0 talent=9,9,9;
+yanfei add weapon="apprenticesnotes" refine=1 lvl=90/90;
+yanfei add stats cr=-0.05 ;
+venti char lvl=90/90 cons=0 talent=9,9,9;
+venti add weapon="huntersbow" refine=1 lvl=90/90;
+venti add stats cr=-0.05 ;
+target lvl=100 resist=0.1;
+active yanfei;
+yanfei burst; venti attack; wait(150); yanfei charge;
+</failure></testcase><testcase classname="yanfei" name="Y3 开大，切人后等 360 帧再切回"><failure message="切回后重击增伤与未开大相差 +51.8 个百分点，预期为 0">Frame 503
+options iteration=1 duration=10 workers=1;
+yanfei char lvl=90/90 cons=0 talent=9,9,9;
+yanfei add weapon="apprenticesnotes" refine=1 lvl=90/90;
+yanfei add stats cr=-0.05 ;
+venti char lvl=90/90 cons=0 talent=9,9,9;
+venti add weapon="huntersbow" refine=1 lvl=90/90;
+venti add stats cr=-0.05 ;
+target lvl=100 resist=0.1;
+active yanfei;
+yanfei burst; venti attack; wait(360); yanfei charge;
+</failure></testcase><testcase classname="yanfei" name="Y4 未开大，切人后重击" /><testcase classname="yanfei" name="Y5 开大留场，等 150 帧后重击" /><testcase classname="yanfei" name="Y6 开大留场，等 360 帧后重击" /><testcase classname="zhongli" name="Z1 长按后岩脊立即破碎，天赋 9"><failure message="生成伤害 0 次，共鸣 0 次，预期分别为 1 和 0 次">Frame 49
+options iteration=1 duration=10 workers=1;
+zhongli char lvl=90/90 cons=0 talent=9,9,9;
+zhongli add weapon="beginnersprotector" refine=1 lvl=90/90;
+zhongli add stats cr=-0.05 ;
+target lvl=100 resist=0.1;
+active zhongli;
+zhongli skill[hold_nostele=1];
+</failure></testcase><testcase classname="zhongli" name="Z4 长按后岩脊保留，天赋 9" /><testcase classname="zhongli" name="Z2 长按后岩脊立即破碎，天赋 1"><failure message="生成伤害 0 次，共鸣 0 次，预期分别为 1 和 0 次">Frame 49
+options iteration=1 duration=10 workers=1;
+zhongli char lvl=90/90 cons=0 talent=1,1,1;
+zhongli add weapon="beginnersprotector" refine=1 lvl=90/90;
+zhongli add stats cr=-0.05 ;
+target lvl=100 resist=0.1;
+active zhongli;
+zhongli skill[hold_nostele=1];
+</failure></testcase><testcase classname="zhongli" name="Z5 长按后岩脊保留，天赋 1" /><testcase classname="zhongli" name="Z3 长按后岩脊立即破碎，天赋 6"><failure message="生成伤害 0 次，共鸣 0 次，预期分别为 1 和 0 次">Frame 49
+options iteration=1 duration=10 workers=1;
+zhongli char lvl=90/90 cons=0 talent=6,6,6;
+zhongli add weapon="beginnersprotector" refine=1 lvl=90/90;
+zhongli add stats cr=-0.05 ;
+target lvl=100 resist=0.1;
+active zhongli;
+zhongli skill[hold_nostele=1];
+</failure></testcase><testcase classname="zhongli" name="Z6 长按后岩脊保留，天赋 6" /><testcase classname="venti" name="V1 点按战技，暴击率 0%" /><testcase classname="venti" name="V4 点按战技，暴击率 100%" /><testcase classname="venti" name="V2 长按战技，暴击率 0%" /><testcase classname="venti" name="V5 长按战技，暴击率 100%" /><testcase classname="venti" name="V3 普通攻击，暴击率 0%" /><testcase classname="venti" name="V6 普通攻击，暴击率 100%" /><testcase classname="illuga" name="I1 点按战技，元素精通 +300" /><testcase classname="illuga" name="I3 点按战技，防御力 +400" /><testcase classname="illuga" name="I5 点按战技，基础面板" /><testcase classname="illuga" name="I2 长按战技，元素精通 +300" /><testcase classname="illuga" name="I4 长按战技，防御力 +400" /><testcase classname="illuga" name="I6 长按战技，基础面板" /></testsuite><testsuite name="gcsim.2.51.0" tests="24" failures="6"><testcase classname="yanfei" name="Y1 开大，切人后立即切回重击"><failure message="切回后重击增伤与未开大相差 +51.8 个百分点，预期为 0">Frame 176
+options iteration=1 duration=10 workers=1;
+yanfei char lvl=90/90 cons=0 talent=9,9,9;
+yanfei add weapon="apprenticesnotes" refine=1 lvl=90/90;
+yanfei add stats cr=-0.05 ;
+venti char lvl=90/90 cons=0 talent=9,9,9;
+venti add weapon="huntersbow" refine=1 lvl=90/90;
+venti add stats cr=-0.05 ;
+target lvl=100 resist=0.1;
+active yanfei;
+yanfei burst; venti attack; yanfei charge;
+</failure></testcase><testcase classname="yanfei" name="Y2 开大，切人后等 150 帧再切回"><failure message="切回后重击增伤与未开大相差 +51.8 个百分点，预期为 0">Frame 293
+options iteration=1 duration=10 workers=1;
+yanfei char lvl=90/90 cons=0 talent=9,9,9;
+yanfei add weapon="apprenticesnotes" refine=1 lvl=90/90;
+yanfei add stats cr=-0.05 ;
+venti char lvl=90/90 cons=0 talent=9,9,9;
+venti add weapon="huntersbow" refine=1 lvl=90/90;
+venti add stats cr=-0.05 ;
+target lvl=100 resist=0.1;
+active yanfei;
+yanfei burst; venti attack; wait(150); yanfei charge;
+</failure></testcase><testcase classname="yanfei" name="Y3 开大，切人后等 360 帧再切回"><failure message="切回后重击增伤与未开大相差 +51.8 个百分点，预期为 0">Frame 503
+options iteration=1 duration=10 workers=1;
+yanfei char lvl=90/90 cons=0 talent=9,9,9;
+yanfei add weapon="apprenticesnotes" refine=1 lvl=90/90;
+yanfei add stats cr=-0.05 ;
+venti char lvl=90/90 cons=0 talent=9,9,9;
+venti add weapon="huntersbow" refine=1 lvl=90/90;
+venti add stats cr=-0.05 ;
+target lvl=100 resist=0.1;
+active yanfei;
+yanfei burst; venti attack; wait(360); yanfei charge;
+</failure></testcase><testcase classname="yanfei" name="Y4 未开大，切人后重击" /><testcase classname="yanfei" name="Y5 开大留场，等 150 帧后重击" /><testcase classname="yanfei" name="Y6 开大留场，等 360 帧后重击" /><testcase classname="zhongli" name="Z1 长按后岩脊立即破碎，天赋 9"><failure message="生成伤害 0 次，共鸣 0 次，预期分别为 1 和 0 次">Frame 49
+options iteration=1 duration=10 workers=1;
+zhongli char lvl=90/90 cons=0 talent=9,9,9;
+zhongli add weapon="beginnersprotector" refine=1 lvl=90/90;
+zhongli add stats cr=-0.05 ;
+target lvl=100 resist=0.1;
+active zhongli;
+zhongli skill[hold_nostele=1];
+</failure></testcase><testcase classname="zhongli" name="Z4 长按后岩脊保留，天赋 9" /><testcase classname="zhongli" name="Z2 长按后岩脊立即破碎，天赋 1"><failure message="生成伤害 0 次，共鸣 0 次，预期分别为 1 和 0 次">Frame 49
+options iteration=1 duration=10 workers=1;
+zhongli char lvl=90/90 cons=0 talent=1,1,1;
+zhongli add weapon="beginnersprotector" refine=1 lvl=90/90;
+zhongli add stats cr=-0.05 ;
+target lvl=100 resist=0.1;
+active zhongli;
+zhongli skill[hold_nostele=1];
+</failure></testcase><testcase classname="zhongli" name="Z5 长按后岩脊保留，天赋 1" /><testcase classname="zhongli" name="Z3 长按后岩脊立即破碎，天赋 6"><failure message="生成伤害 0 次，共鸣 0 次，预期分别为 1 和 0 次">Frame 49
+options iteration=1 duration=10 workers=1;
+zhongli char lvl=90/90 cons=0 talent=6,6,6;
+zhongli add weapon="beginnersprotector" refine=1 lvl=90/90;
+zhongli add stats cr=-0.05 ;
+target lvl=100 resist=0.1;
+active zhongli;
+zhongli skill[hold_nostele=1];
+</failure></testcase><testcase classname="zhongli" name="Z6 长按后岩脊保留，天赋 6" /><testcase classname="venti" name="V1 点按战技，暴击率 0%" /><testcase classname="venti" name="V4 点按战技，暴击率 100%" /><testcase classname="venti" name="V2 长按战技，暴击率 0%" /><testcase classname="venti" name="V5 长按战技，暴击率 100%" /><testcase classname="venti" name="V3 普通攻击，暴击率 0%" /><testcase classname="venti" name="V6 普通攻击，暴击率 100%" /><testcase classname="illuga" name="I1 点按战技，元素精通 +300" /><testcase classname="illuga" name="I3 点按战技，防御力 +400" /><testcase classname="illuga" name="I5 点按战技，基础面板" /><testcase classname="illuga" name="I2 长按战技，元素精通 +300" /><testcase classname="illuga" name="I4 长按战技，防御力 +400" /><testcase classname="illuga" name="I6 长按战技，基础面板" /></testsuite><testsuite name="gcsim.2.52.0" tests="24" failures="0"><testcase classname="yanfei" name="Y1 开大，切人后立即切回重击" /><testcase classname="yanfei" name="Y2 开大，切人后等 150 帧再切回" /><testcase classname="yanfei" name="Y3 开大，切人后等 360 帧再切回" /><testcase classname="yanfei" name="Y4 未开大，切人后重击" /><testcase classname="yanfei" name="Y5 开大留场，等 150 帧后重击" /><testcase classname="yanfei" name="Y6 开大留场，等 360 帧后重击" /><testcase classname="zhongli" name="Z1 长按后岩脊立即破碎，天赋 9" /><testcase classname="zhongli" name="Z4 长按后岩脊保留，天赋 9" /><testcase classname="zhongli" name="Z2 长按后岩脊立即破碎，天赋 1" /><testcase classname="zhongli" name="Z5 长按后岩脊保留，天赋 1" /><testcase classname="zhongli" name="Z3 长按后岩脊立即破碎，天赋 6" /><testcase classname="zhongli" name="Z6 长按后岩脊保留，天赋 6" /><testcase classname="venti" name="V1 点按战技，暴击率 0%" /><testcase classname="venti" name="V4 点按战技，暴击率 100%" /><testcase classname="venti" name="V2 长按战技，暴击率 0%" /><testcase classname="venti" name="V5 长按战技，暴击率 100%" /><testcase classname="venti" name="V3 普通攻击，暴击率 0%" /><testcase classname="venti" name="V6 普通攻击，暴击率 100%" /><testcase classname="illuga" name="I1 点按战技，元素精通 +300" /><testcase classname="illuga" name="I3 点按战技，防御力 +400" /><testcase classname="illuga" name="I5 点按战技，基础面板" /><testcase classname="illuga" name="I2 长按战技，元素精通 +300" /><testcase classname="illuga" name="I4 长按战技，防御力 +400" /><testcase classname="illuga" name="I6 长按战技，基础面板" /></testsuite><testsuite name="gcsim.2.52.1" tests="24" failures="0"><testcase classname="yanfei" name="Y1 开大，切人后立即切回重击" /><testcase classname="yanfei" name="Y2 开大，切人后等 150 帧再切回" /><testcase classname="yanfei" name="Y3 开大，切人后等 360 帧再切回" /><testcase classname="yanfei" name="Y4 未开大，切人后重击" /><testcase classname="yanfei" name="Y5 开大留场，等 150 帧后重击" /><testcase classname="yanfei" name="Y6 开大留场，等 360 帧后重击" /><testcase classname="zhongli" name="Z1 长按后岩脊立即破碎，天赋 9" /><testcase classname="zhongli" name="Z4 长按后岩脊保留，天赋 9" /><testcase classname="zhongli" name="Z2 长按后岩脊立即破碎，天赋 1" /><testcase classname="zhongli" name="Z5 长按后岩脊保留，天赋 1" /><testcase classname="zhongli" name="Z3 长按后岩脊立即破碎，天赋 6" /><testcase classname="zhongli" name="Z6 长按后岩脊保留，天赋 6" /><testcase classname="venti" name="V1 点按战技，暴击率 0%" /><testcase classname="venti" name="V4 点按战技，暴击率 100%" /><testcase classname="venti" name="V2 长按战技，暴击率 0%" /><testcase classname="venti" name="V5 长按战技，暴击率 100%" /><testcase classname="venti" name="V3 普通攻击，暴击率 0%" /><testcase classname="venti" name="V6 普通攻击，暴击率 100%" /><testcase classname="illuga" name="I1 点按战技，元素精通 +300" /><testcase classname="illuga" name="I3 点按战技，防御力 +400" /><testcase classname="illuga" name="I5 点按战技，基础面板" /><testcase classname="illuga" name="I2 长按战技，元素精通 +300" /><testcase classname="illuga" name="I4 长按战技，防御力 +400" /><testcase classname="illuga" name="I6 长按战技，基础面板" /></testsuite></testsuites>

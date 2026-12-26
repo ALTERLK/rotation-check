@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.mp4 binary
+*.png binary
+evidence/samples/** linguist-generated=true
+evidence/report.json linguist-generated=true
+evidence/junit.xml linguist-generated=true
+docs/index.html linguist-generated=true
