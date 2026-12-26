@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rotation Check · 莉奈娅 / Linnea</title>
+<style>
+__STYLE__
+main{display:block;max-width:1120px;padding:34px 32px}
+nav{max-width:1120px}
+.lede{max-width:86ch;font-size:15px;color:var(--muted);margin:8px 0 22px}
+.lab{background:var(--dark);color:white;padding:16px 22px 19px}
+.lab .small{color:#c8cdd1}
+#grid{overflow:auto;margin:10px 0}
+#scan{min-width:598px;border-collapse:separate;border-spacing:3px}
+#scan td:first-child,#scan th:first-child{width:104px;text-align:left}
+#scan td:first-child{font:14px var(--mono)}
+#scan button{display:block;width:100%;text-align:center;font:600 15px/36px var(--mono);letter-spacing:-.3px}
+#scan th button{color:#e1e6ea}
+#scan .normal{background:#354450}
+#scan .crush{background:#276256}
+#scan .error{background:#a23b23}
+#scan td button:hover,#scan td button.on{outline:2px solid var(--hot);outline-offset:-2px;color:white}
+#scan th button.on{color:var(--hot)}
+#controls{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+#controls button{font-size:13px;border-bottom:1px solid #abb3bb;color:#e3e7e9}
+#controls button.active,#controls button:hover{color:var(--hot);border-color:var(--hot)}
+#legend{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:12px;color:#c6d0d8}
+#legend b{font:600 14px var(--mono);margin-right:6px}
+#legend span:nth-child(2) b{color:#83d5b4}#legend span:nth-child(3) b{color:#ff947d}
+#selected{margin:23px 0 7px;font-size:18px}
+#command{display:block;padding:12px 15px;background:var(--paper);font-size:14px}
+#outcome{margin-top:13px;line-height:1.75}
+#evidence{overflow:auto}
+#evidence .hits{min-width:655px}
+#evidence td,#evidence th{font-size:13px;text-align:left}
+#evidence td:nth-child(2){font-family:inherit}
+#evidence th:nth-child(2){width:20%}
+#evidence td:nth-child(5),#evidence th:nth-child(5){width:11%}
+#evidence td:nth-last-child(-n+2),#evidence th:nth-last-child(-n+2){text-align:right}
+#evidence a,.notes a{color:var(--rust);text-decoration:underline;text-underline-offset:3px}
+.notes{border-top:1px solid var(--rule);margin:23px 0;padding:18px 0 0;max-width:100%}
+.notes p{margin:9px 0;color:#3b444a;max-width:104ch}
+.notes small{color:var(--muted);font-size:13px}
+.refs{display:flex;flex-wrap:wrap;gap:9px 20px;margin-top:16px}
+@media(max-width:760px){
+  main{padding:22px 14px}
+  .lab{padding:12px 10px;margin:0 -4px}
+  .lede{font-size:14px}
+  #scan{min-width:522px}
+  #scan td:first-child,#scan th:first-child{width:78px}
+  #scan button,#scan td:first-child{font-size:12px}
+  .lab>.between{display:block}
+  #scan tr>:first-child{position:sticky;left:0;background:var(--dark);z-index:1}
+  #headline{font-size:19px;line-height:1.5}
+  #evidence .hits{min-width:0;table-layout:auto}
+  #evidence .hits th,#evidence .hits td{padding:8px 3px;font-size:11px;overflow-wrap:break-word}
+  #evidence .hits tr>:nth-child(3){display:none}
+  #evidence .hits th:nth-child(2){width:27%}
+  #evidence .hits th:nth-child(5){width:12%}
+  #evidence .hits th:last-child{width:17%}
+  #controltag{line-height:2.5}
+  #grid{scrollbar-color:#79828a var(--dark);scrollbar-width:thin}
+  #controls{gap:6px 11px}
+  #command{font-size:12px}
+}
+</style>
+</head>
+<body>
+<header class="topbar"><nav>
+  <a class="brand" href="./index.html" id="home"><svg width="29" height="26" viewBox="0 0 29 26" fill="none" aria-hidden="true"><path d="M1 2h11L5 13l7 11H1M28 2H17l7 11-7 11h11" stroke="currentColor" stroke-width="2.5"/><path fill="#FFB444" d="M14.5 5.5 19 13l-4.5 7.5L10 13z"/></svg>Rotation Check</a>
+  <span id="mode"></span><div class="navright"><a href="https://github.com/ALTERLK/rotation-check" target="_blank" rel="noopener">GitHub ↗</a><div class="lang"><button id="zh">中文</button><span>/</span><button id="en">EN</button></div></div>
+</nav></header>
+<main>
+  <div class="between context"><a id="back" href="./index.html"></a><span id="tag"></span></div>
+  <h1 id="headline"></h1><p id="lead" class="lede"></p>
+  <section class="lab">
+    <div class="between"><h2 id="labtitle"></h2><span class="small" id="tip"></span></div>
+    <div id="grid"><table id="scan"></table></div>
+    <div class="between" id="legendbar"><div id="legend"></div></div>
+    <div id="controls"><span class="small" id="controltag"></span><button id="attack"></button><button id="skill"></button></div>
+  </section>
+  <section>
+    <h2 id="selected" aria-live="polite"></h2>
+    <code id="command"></code>
+    <div id="evidence"><table id="result" class="hits"></table></div>
+    <p id="outcome"></p>
+  </section>
+  <section class="notes">
+    <h2 id="interpret"></h2>
+    <p id="why"></p>
+    <p id="scope"></p>
+    <small id="method"></small>
+    <div id="refs" class="refs"></div>
+  </section>
+</main>
+<script type="application/json" id="data">__LABDATA__</script>
+<script>
+"use strict";
+const $=x=>document.getElementById(x);
+const data=JSON.parse($("data").textContent);
+const params=new URLSearchParams(location.search);
+const versions=Object.keys(data.digests);
+const cases=data.rows.filter(r=>r.version===versions[0]);
+const waits=cases.filter(c=>c.wait);
+const rowsFor=id=>data.rows.filter(r=>r.id===id);
+const repo="https://github.com/ALTERLK/rotation-check/blob/main/";
+const upstream="https://github.com/genshinsim/gcsim/";
+const builds=v=>v.includes(".")?"v"+v:v;
+const classify=r=>r.samples[0].kind||"error";
+const sym={normal:"N",crush:"C",error:"!"};
+let en=params.get("lang")==="en";
+let id=cases.some(c=>c.id===params.get("probe"))?params.get("probe"):"w35";
+const tr=(z,e)=>en?e:z;
+const set=(key,z,e)=>$(key).textContent=tr(z,e);
+function el(tag,s,cls){
+ const e=document.createElement(tag);e.textContent=s??"";
+ if(cls)e.className=cls;
+ return e;
+}
+function link(s,url){
+ const e=el("a",s);e.href=url;e.target="_blank";e.rel="noopener";return e;
+}
+function name(k){
+ return {normal:tr("普通攻击","Normal hit"),crush:tr("露米强化攻击","Lumi crush"),error:tr("执行报错","Execution error")}[k];
+}
+function cell(c,v){
+ const r=v&&rowsFor(c.id).find(x=>x.version===v);
+ const state=r&&classify(r);
+ const b=el("button",r?sym[state]:String(c.wait),state);
+ b.dataset.probe=c.id;
+ const title=(r?builds(v)+" · ":"")+"wait("+c.wait+")"+(r?" · "+name(state):"");
+ b.setAttribute("aria-label",title);
+ b.title=title;b.onclick=()=>choose(c.id);
+ const slot=el(r?"td":"th");slot.append(b);return slot;
+}
+function draw(){
+ const h=el("tr");h.append(el("th","wait(f)"),...waits.map(c=>cell(c)));
+ $("scan").replaceChildren(h);
+ for(const v of versions){
+  const row=el("tr");row.append(el("td",builds(v)),...waits.map(c=>cell(c,v)));
+  $("scan").append(row);
+ }
+ $("legend").replaceChildren(...Object.keys(sym).map(k=>{
+  const e=el("span",name(k));e.prepend(el("b",sym[k]));return e;
+ }));
+}
+function choose(next){
+ id=next;
+ const samples=rowsFor(id);
+ document.querySelectorAll("[data-probe]").forEach(b=>{
+  b.classList.toggle("on",b.dataset.probe===id);
+  b.setAttribute("aria-pressed",b.dataset.probe===id);
+ });
+ for(const key of ["attack","skill"]){
+  $(key).classList.toggle("active",key===id);
+  $(key).setAttribute("aria-pressed",key===id);
+ }
+ const w=samples[0].wait;
+ $("selected").textContent=w?"wait("+w+")  /  "+tr("逐版本记录","Build observations"):$(id).textContent;
+ $("command").textContent=samples[0].input.trim().split("\n").at(-1);
+ const head=el("tr");
+ const columns=tr(["构建","首个命中","末次操作帧","命中帧","重复","存档"],["Build","First hit","Last action","Hit frame","Runs","Trace"]);
+ for(const c of columns)head.append(el("th",c));
+ $("result").replaceChildren(head);
+ for(const r of samples){
+  const sample=r.samples[0],state=classify(r);
+  const line=el("tr");
+  line.append(el("td",builds(r.version)),el("td",name(state),sample.exit?"fail":""),el("td",sample.exit?"—":"F"+sample.actions.at(-1)[0]),
+    el("td",sample.exit?"—":"F"+sample.hit.frame),el("td",r.samples.filter(x=>(x.kind||"error")===state).length+"/"+r.samples.length));
+  const path=sample.exit?"results.json":r.version+"/"+id+".json";
+  const source=el("td");
+  source.append(link(sample.exit?tr("返回码","Exit code"):tr("首轮日志","Sample"),repo+"evidence/linnea/"+path));
+  line.append(source);$("result").append(line);
+ }
+ const middle=classify(samples[1]);
+ if(!w)set("outcome","两组对照在三个构建中都稳定。单独普攻产生普通命中，连续五次战技触发露米强化攻击。","The controls are stable across all three builds. Attack alone gives a normal hit. Five consecutive skills trigger Lumi’s crush.");
+ else if(middle==="error")set("outcome","v2.52.1 的三次运行均以返回码 1 结束，提示技能可用次数小于零。没有完整日志，无法给出实际出手帧或伤害。另两个构建均在 F150 记录到普攻。","All three v2.52.1 runs exited with code 1 and reported a negative charge count. No complete trace exists for those runs. Both other builds recorded a normal hit at F150.");
+ else if(middle==="crush")set("outcome","最后一条指令都是 attack。只有 v2.52.1 把这次指令当成重施战技，另外两个构建均记录到普通攻击。","Each script ends in attack. Only v2.52.1 treats it as a skill recast. Both other builds record a normal hit.");
+ else set("outcome","这个等待值下，三个构建的首个命中均为普攻。选择相邻的等待值，检查行为变化发生在哪一步。","At this wait, all three builds record a normal hit. Compare the adjacent values to locate the transition.");
+ if(location.protocol!=="file:"){
+  const url=new URL(location.href);
+  url.searchParams.set("lang",en?"en":"zh");url.searchParams.set("probe",id);
+  history.replaceState(null,"",url);
+ }
+}
+function render(){
+ $("en").setAttribute("aria-pressed",en);$("zh").setAttribute("aria-pressed",!en);
+ document.documentElement.lang=en?"en":"zh-CN";
+ document.title="Rotation Check · "+tr("莉奈娅重施时序","Linnea recast timing");
+ $("home").href=$("back").href="./index.html"+(en?"?lang=en":"");
+ set("back","← 返回 24 个回归用例","← Back to 24 regression cases");
+ set("tag","独立实验  /  gcsim","Separate experiment  /  gcsim");
+ set("mode","gcsim  /  边界测试","gcsim  /  Timing boundaries");
+ set("headline","莉奈娅重施战技后，普攻如何判定？","After four skills, what does Linnea’s next attack do?");
+ set("lead","固定莉奈娅、猎弓、0% 暴击率和单个目标。只改变第四次战技和普攻之间的等待参数。对比两个发布版本和一个后续源码构建。","Keep Linnea, a Hunter’s Bow, 0% CRIT Rate and one target fixed. Change only the wait parameter between the fourth skill and the attack. Compare two releases with one later source build.");
+ set("labtitle","13 个连续等待值","13 consecutive waits");
+ set("tip","选择一列，查看命中和日志","Select a column to inspect the hits");
+ set("controltag","对照","Controls");
+ set("attack","单独普攻","Attack alone");set("skill","连续五次战技","Five skills");
+ set("interpret","为什么要按版本解释结果","Why the build matters");
+ set("why","v2.52.1 将重施期间的 attack 作为触发战技的输入。12 月 22 日合并的 #3306 调整了重施时间和冷却逻辑，并将 attack 定义为普攻动作。沿用旧版预期会把有意的语义变更误判为回归。","In v2.52.1, attack can trigger a recast. On 22 December, #3306 changed cooldown and recast timing and redefined attack as an action. Applying the older expectation to that build would flag an intentional change as a regression.");
+ set("scope","wait(f) 是脚本参数，和相邻操作的实际帧差不同。这里只比较模拟器行为，不能推出正式服的输入窗口，也无法把变化归因于某一个代码改动。","wait(f) is a script parameter. It differs from the elapsed time between executed actions. These observations do not establish in-game timing or isolate the effect of an individual code change.");
+ set("method","每个构建各跑 13 个等待值和 2 个对照，每项重复 3 次。共 135 次，其中 132 次生成完整记录，3 次执行报错。与主报告的 360 次回放分开统计。","Each build ran 13 waits and two controls three times. Of 135 executions, 132 produced complete traces and three returned errors. These are separate from the main report’s 360 replays.");
+ $("refs").replaceChildren(link("#3304 ↗",upstream+"pull/3304"),link("#3306 ↗",upstream+"pull/3306"),link("b68daff ↗",upstream+"commit/"+data.commit),link("boundary.py ↗",repo+"boundary.py"),link("results.json ↗",repo+"evidence/linnea/results.json"));
+ draw();choose(id);
+ const col=document.querySelector("#scan th button.on");
+ if(col)$("grid").scrollLeft+=col.getBoundingClientRect().left-$("grid").getBoundingClientRect().left-$("grid").clientWidth*.5-25;
+}
+$("zh").onclick=()=>{en=false;render()};
+$("en").onclick=()=>{en=true;render()};
+$("attack").onclick=()=>choose("attack");
+$("skill").onclick=()=>choose("skill");
+render();
+</script>
+</body>
+</html>

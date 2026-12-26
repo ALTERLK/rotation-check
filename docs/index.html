@@ -148,6 +148,9 @@ pre,code{font:12px/1.65 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
 .name.active{color:var(--rust)}
 #totals{display:grid;grid-template-columns:25% repeat(5,1fr);font:13px var(--mono);padding:10px 0;text-align:center}
 #totals span:first-child{text-align:left;font-family:"Segoe UI","Microsoft YaHei UI",sans-serif}
+.study{border-top:1px solid var(--rule);padding-top:15px;margin-top:10px}
+.study a{font-size:14px;color:var(--rust);font-weight:600}
+.study a:hover{text-decoration:underline}
 #notice{margin:12px 0}
 #runs{display:flex;flex-wrap:wrap;gap:8px}
 #runs button,.primary{background:var(--ink);color:white;padding:7px 10px}
@@ -297,6 +300,7 @@ video{width:100%;display:block;aspect-ratio:16/9;max-height:80vh}
         <div class="between"><h2 data-t="matrix"></h2><span class="small" data-t="legend"></span></div>
         <table id="matrix"></table>
         <div id="totals"></div>
+        <p class="study"><a id="lab" href="./linnea.html"></a></p>
       </section>
     <section id="service" hidden>
       <div class="between"><h2 data-t="local"></h2><div class="versions"><select id="ver"></select>
@@ -7112,6 +7116,8 @@ function paint(){
   $("zh").setAttribute("aria-pressed",!lang);
   $("en").setAttribute("aria-pressed",!!lang);
   $("mode").textContent=t(offline?"mode":"live");
+  $("lab").textContent=tr("补充实验　莉奈娅战技重施的时间边界 →","Further study　Linnea’s recast timing →");
+  $("lab").href=(hosted?"./":"https://alterlk.github.io/rotation-check/")+"linnea.html?lang="+tr("zh","en");
   $("more").textContent=t($("raw").hidden?"more":"less");
   for(const [tag,key] of Object.entries({old:"left",new:"right",swap:"flip",film:"watch",close:"close",ver:"version"})){
     $(tag).setAttribute("aria-label",t(key));$(tag).title=t(key);

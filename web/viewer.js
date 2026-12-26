@@ -387,6 +387,8 @@ function paint(){
   $("zh").setAttribute("aria-pressed",!lang);
   $("en").setAttribute("aria-pressed",!!lang);
   $("mode").textContent=t(offline?"mode":"live");
+  $("lab").textContent=tr("补充实验　莉奈娅战技重施的时间边界 →","Further study　Linnea’s recast timing →");
+  $("lab").href=(hosted?"./":"https://alterlk.github.io/rotation-check/")+"linnea.html?lang="+tr("zh","en");
   $("more").textContent=t($("raw").hidden?"more":"less");
   for(const [tag,key] of Object.entries({old:"left",new:"right",swap:"flip",film:"watch",close:"close",ver:"version"})){
     $(tag).setAttribute("aria-label",t(key));$(tag).title=t(key);

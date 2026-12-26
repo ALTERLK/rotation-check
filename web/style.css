@@ -140,6 +140,9 @@ pre,code{font:12px/1.65 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
 .name.active{color:var(--rust)}
 #totals{display:grid;grid-template-columns:25% repeat(5,1fr);font:13px var(--mono);padding:10px 0;text-align:center}
 #totals span:first-child{text-align:left;font-family:"Segoe UI","Microsoft YaHei UI",sans-serif}
+.study{border-top:1px solid var(--rule);padding-top:15px;margin-top:10px}
+.study a{font-size:14px;color:var(--rust);font-weight:600}
+.study a:hover{text-decoration:underline}
 #notice{margin:12px 0}
 #runs{display:flex;flex-wrap:wrap;gap:8px}
 #runs button,.primary{background:var(--ink);color:white;padding:7px 10px}

@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rotation Check · 莉奈娅 / Linnea</title>
+<style>
+/* The ruler and its two release tracks share the same frame scale. */
+:root{--ink:#1c2226;--muted:#596268;--rule:#d9dad7;--paper:#f8f8f5;--dark:#1d2226;--hot:#ffb845;--rust:#ac420e;--green:#13705a;--mono:"Cascadia Mono",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:14px}
+body{margin:0;background:white;color:var(--ink);font:14px/1.55 "Segoe UI","Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",sans-serif;-webkit-font-smoothing:antialiased}
+button,select{border:0;padding:0;font:inherit;color:inherit;cursor:pointer;background:transparent}
+button{text-align:left}
+a{color:inherit;text-decoration:none}
+a:hover,button:hover{color:var(--rust)}
+button:disabled{opacity:.34;cursor:default}
+button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #e88b28;outline-offset:2px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(23px,2.1vw,33px);line-height:1.36;font-weight:650;letter-spacing:-.036em;margin:10px 0 7px}
+h1 span{font:600 .89em var(--mono);color:var(--rust);margin-right:14px;letter-spacing:-.055em}
+h2{font-size:17px;font-weight:650;letter-spacing:-.02em}
+h3{font-size:14px}
+svg{display:block}
+.between,.versions,nav,.brand,.navright,.lang,#film,.step,.trail,#reference,.headLine{display:flex;align-items:center}
+.between,nav{justify-content:space-between;gap:12px}
+.small,.rule,#reference>span{color:var(--muted)}
+.small,footer{font-size:12px}
+.topbar{background:#191e22;color:white}
+nav,main{max-width:1560px;margin:0 auto}
+nav{padding:0 32px;min-height:61px}
+.brand{gap:12px;font-size:19px;font-weight:650;letter-spacing:-.8px;white-space:nowrap}
+.brand:hover,.navright a:hover,nav button:hover{color:var(--hot)}
+#mode{color:#bdc4c9;font-size:13px;white-space:pre;border-left:1px solid #475058;padding-left:22px;margin-left:12px}
+.navright{margin-left:auto;gap:25px;font-size:13px}
+#film{gap:8px;font-weight:600}
+#film svg{color:var(--hot);width:11px}
+.lang{gap:9px;padding-left:22px;border-left:1px solid #475058;color:#adb2b7}
+.lang span{color:#62696d}
+.lang [aria-pressed=true]{color:white;font-weight:700}
+main{display:grid;grid-template-columns:clamp(250px,22vw,318px) minmax(0,1fr)}
+aside{background:#f5f5f2;border-right:1px solid var(--rule);min-height:calc(100vh - 61px)}
+.asideTitle{height:62px;color:#626867;padding:0 24px;font-size:13px;border-bottom:1px solid var(--rule)}
+#count{font:14px var(--mono)}
+.group{width:100%;display:flex;align-items:center;gap:10px;padding:15px 22px;text-align:left;color:var(--muted);font-size:13px}
+.group b{color:var(--ink);font-size:15px;font-weight:650}
+.group i{font:17px var(--mono);margin-left:auto}
+.yanfei{color:#b94b27}.zhongli{color:#99620f}.venti{color:#207566}.illuga{color:#636798}
+.pack{border-bottom:1px solid var(--rule)}
+.open .group{padding-bottom:11px}
+.pack button:hover{background:#e9e9e6;color:var(--ink)}
+.items{padding:0 0 12px}
+.items button{position:relative;display:flex;align-items:baseline;gap:12px;width:100%;font-size:13px;padding:10px 14px 10px 25px;color:#41494e;line-height:1.5}
+.items b{font:13px var(--mono);color:#697073}
+.items button[aria-pressed=true]{background:#ffe6b9;color:#2c2312;font-weight:600;box-shadow:inset 3px 0 #bd4b10}
+.items button[aria-pressed=true] b{color:#8c350b;font-weight:700}
+.asidefoot{padding:24px;display:grid;gap:5px;font-size:13px}
+.asidefoot a{font-weight:600}
+#stats{font-size:12px;color:var(--muted)}
+.workspace{min-width:0;padding:29px clamp(28px,3.5vw,62px) 12px}
+.context{font-size:13px;color:var(--muted)}
+#gtitle{white-space:pre-wrap}
+.context a{white-space:nowrap}
+#source,.trail button{font-weight:600}
+.rule{font-size:14px;max-width:84ch}
+#timeline{background:var(--dark);color:#f6f7f5;margin:24px 0 22px;--faint:#aeb9bf;--axis:89px}
+.framebar{padding:12px 20px 12px 22px;border-bottom:1px solid #394146;justify-content:flex-start;gap:14px}
+.framebar b{font-weight:600}
+#instructions{font-size:12px;color:var(--faint)}
+.step{margin-left:auto;gap:6px;font:600 15px var(--mono);color:var(--hot)}
+.step button{width:25px;height:24px;line-height:18px;display:grid;place-items:center;border:1px solid #57666d;font-size:21px;color:white}
+.step button:hover:not(:disabled){background:#5b5141;color:var(--hot)}
+.step output{min-width:52px;text-align:center}
+#wave{padding:14px 28px 8px 20px;font:13px var(--mono);overflow:hidden}
+.lane{display:grid;grid-template-columns:var(--axis) 1fr;align-items:center;height:40px}
+.axis{color:#d1d8dc;font:13px "Segoe UI","Microsoft YaHei UI",sans-serif}
+.release .axis{font:13px var(--mono)}
+.plot{position:relative;height:100%;min-width:0}
+.ruler{height:28px}
+.ruler .axis,.tick{font-size:11px;color:var(--faint);align-self:start}
+.tick{position:absolute;top:0;transform:translateX(-50%)}
+.tick:after{position:absolute;top:18px;left:50%;height:121px;width:1px;content:"";background:#414c5273}
+.minor{color:transparent}
+.playhead{position:absolute;z-index:1;width:1px;height:122px;top:18px;background:var(--hot);pointer-events:none}
+.playhead:before{content:"";position:absolute;top:-3px;left:-5px;border-style:solid;border-color:var(--hot) transparent transparent;border-width:6px 5px 0}
+.segment{position:absolute;top:1px;height:28px;display:flex;align-items:center;gap:9px;white-space:nowrap;overflow:hidden;padding:0 9px;border-left:2px solid #b4c6d8;border-right:3px solid var(--dark);background:#3b4956;font:12px "Segoe UI","Microsoft YaHei UI",sans-serif}
+.segment:nth-child(2n){background:#304f50;border-left-color:#7cb7b1}
+.segment strong{font:12px var(--mono);color:#d1e4ee}
+.segment.short{padding:0 4px}.segment.short span,.segment.tiny strong{display:none}
+.segment.tiny{padding:0;border-right:0}
+.release .plot:before{position:absolute;top:50%;left:0;right:0;height:1px;background:#56616b;content:""}
+.mark{position:absolute;top:0;bottom:0;width:24px;transform:translateX(-12px);z-index:2;display:flex;align-items:center;justify-content:center;color:#efefeb}
+.mark i{width:10px;height:10px;transform:rotate(45deg);background:var(--dark);border:2px solid #c7d2d9}
+.mark span{position:absolute;left:21px;padding:3px 5px;background:var(--dark);white-space:nowrap;font:14px var(--mono)}
+.mark.left span{left:auto;right:21px}
+.mark.selected,.mark:hover{color:var(--hot)}
+.mark.selected span{font-weight:700}
+.mark.selected i,.mark:hover i{background:var(--hot);border-color:var(--hot)}
+.mark.missing i{background:var(--dark);border-style:dashed}
+.mark.pointOnly span{display:none}
+#events{display:flex;flex-wrap:wrap;gap:0;padding:0 14px;border-top:1px solid #394146}
+#events button{padding:11px 12px;display:inline-flex;gap:8px;align-items:baseline;font-size:13px;color:#c7d1d6}
+#events b{font:13px var(--mono)}
+#events [aria-pressed=true]{color:var(--hot);box-shadow:inset 0 -3px var(--hot)}
+#events button:hover{color:white;background:#2e383e}
+#selection b{color:var(--rust);font:700 16px var(--mono);margin-right:10px}
+.versions{gap:9px}
+select,.primary{padding:5px 7px;border:1px solid #c9cecd;background:white;font:13px var(--mono)}
+#swap{font-size:18px;line-height:1}
+table{table-layout:fixed;width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.hits{margin-top:12px;border-top:1px solid var(--rule)}
+.hits td,.hits th{text-align:right;padding:9px 10px;border-bottom:1px solid var(--rule)}
+.hits th{font-size:13px;font-weight:400;color:var(--muted);background:var(--paper)}
+.hits td{font:15px var(--mono)}
+.hits td:first-child,.hits th:first-child{text-align:left}
+.hits td:last-child{font:600 13px "Segoe UI","Microsoft YaHei UI",sans-serif}
+.ok{color:var(--green)}
+.fail{color:#b8311b}
+.hits td.changed{background:#ffefd2}
+.hits td.value{font-weight:700}
+#meaning{font-size:14px;line-height:1.65;margin:14px 0 10px;padding-left:13px;border-left:3px solid #d68725}
+.trail,#reference{font-size:13px;flex-wrap:wrap;gap:14px}
+.trail{margin-top:14px}
+.trail button{padding:4px 0}
+#reference button{color:var(--rust)}
+#more{margin-left:auto}
+.pair{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;padding:16px 18px;background:var(--paper);margin-top:10px}
+.pair>div{min-width:0}
+pre,code{font:12px/1.65 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+#receipts>div{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:10px}
+#receipts a{color:var(--rust)}
+#receipts code{width:100%;margin-top:-10px;color:var(--muted)}
+.matrix,#service{border-top:1px solid #afb5b4;margin-top:26px;padding:21px 0 6px}
+#matrix{margin:14px 0 4px}
+#matrix th{font:13px var(--mono);color:var(--muted);padding-bottom:8px}
+#matrix th:first-child{width:25%;text-align:left;font-family:inherit}
+#matrix td{padding:2px 3px}
+#matrix td:first-child{padding-left:0}
+#matrix button{display:block;width:100%;font-weight:500;height:35px;text-align:center;font-size:13px}
+#matrix .fail{background:#f7e1d7;color:#902a14}
+#matrix .ok{background:#e9efea;color:#29604c}
+#matrix .chosen{outline:1.5px solid currentColor;outline-offset:-2px}
+#matrix button:hover{box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink)}
+#matrix button.name{text-align:left}
+.name span{color:var(--muted);margin-left:8px}
+.name.active{color:var(--rust)}
+#totals{display:grid;grid-template-columns:25% repeat(5,1fr);font:13px var(--mono);padding:10px 0;text-align:center}
+#totals span:first-child{text-align:left;font-family:"Segoe UI","Microsoft YaHei UI",sans-serif}
+.study{border-top:1px solid var(--rule);padding-top:15px;margin-top:10px}
+.study a{font-size:14px;color:var(--rust);font-weight:600}
+.study a:hover{text-decoration:underline}
+#notice{margin:12px 0}
+#runs{display:flex;flex-wrap:wrap;gap:8px}
+#runs button,.primary{background:var(--ink);color:white;padding:7px 10px}
+#review>p{margin:10px 0}
+summary{cursor:pointer}
+details{padding:10px 0;border-bottom:1px solid var(--rule)}
+details .card{padding:14px 0}
+.headline,.track{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.track{padding-top:8px;color:var(--muted);font-size:13px}
+details .hits th:first-child{width:32%}
+details .hits b{margin-right:7px}
+footer{display:flex;gap:18px;justify-content:space-between;align-items:baseline;padding:21px 0 18px;border-top:1px solid var(--rule);margin-top:24px;color:var(--muted)}
+footer a{white-space:nowrap}
+dialog{max-width:min(1100px,96vw);padding:0;background:var(--dark);color:white;border:none}
+dialog::backdrop{background:#0b1016c9}
+dialog>div{padding:12px 18px}
+dialog button:hover{color:var(--hot)}
+video{width:100%;display:block;aspect-ratio:16/9;max-height:80vh}
+@media(max-width:1030px){
+  main{grid-template-columns:223px minmax(0,1fr)}
+  .workspace{padding:24px}
+  .items button{padding:8px 12px 8px 16px;gap:9px}
+  .group,.asideTitle,.asidefoot{padding-left:16px;padding-right:15px}
+  .group{gap:7px}
+  .name span{display:none}
+  nav{padding:0 22px}
+  #timeline{--axis:73px}
+}
+@media(max-width:860px){
+  main{display:flex;flex-direction:column}
+  .workspace{padding:18px 22px 8px}
+  aside{min-height:0;border:0;background:#f4f4f0}
+  .asideTitle,.asidefoot,.group i,#mode,.group>span:nth-of-type(2){display:none}
+  #cases{display:grid;position:relative;grid-template-columns:repeat(4,1fr);padding-bottom:48px}
+  .group,.open .group{justify-content:center;padding:11px 0}
+  .group b{font-size:14px}
+  .pack.open{border-bottom:2px solid var(--rust)}
+  .pack.open .group{padding-bottom:10px}
+  .items{display:flex;overflow-x:auto;position:absolute;top:46px;width:100%;left:0;height:48px;padding:0;border-bottom:1px solid var(--rule);scrollbar-width:thin}
+  .items button{padding:9px 14px;white-space:nowrap;align-items:center;width:auto;border-right:1px solid var(--rule)}
+  .items button[aria-pressed=true]{box-shadow:none}
+  #compare{scroll-margin-top:110px}
+  .hits td,.hits th{padding:8px 6px}
+  .navright{gap:17px}
+  .lang{padding-left:15px}
+}
+@media(max-width:620px){
+  nav{min-height:51px;padding:0 14px}
+  .brand{font-size:16px;gap:7px}
+  .brand svg{width:22px}
+  .navright,.lang{gap:10px}
+  .lang{font-size:12px;padding-left:10px;gap:6px}
+  .git{display:none}
+  .group{gap:6px}.group b{font-size:13px}
+  .workspace{padding:14px 13px 0}
+  h1{font-size:21px;margin:9px 0 6px}
+  .rule,#meaning{font-size:13px}
+  .context,.small,#events button{font-size:12px}
+  #timeline{--axis:58px;margin:18px -3px}
+  #instructions{display:none}
+  #wave{padding:13px 14px 3px 10px}
+  .release .axis,.axis,.tick{font-size:11px}
+  .segment{padding:0 4px;gap:5px;font-size:11px}
+  .segment strong,.mark span{font-size:11px}
+  .mark span{left:17px;padding:2px 3px}
+  .mark.left span{right:17px}
+  #events{padding:0 3px}
+  #events button{padding:9px;gap:4px}
+  .framebar{padding:9px 12px}
+  .between{gap:6px}
+  .detailhead{flex-wrap:wrap}
+  h2,#selection b{font-size:14px}
+  #selection b{margin-right:6px}
+  .versions{gap:4px}
+  select{padding:4px 0;font-size:12px}
+  .hits{table-layout:auto}
+  .hits td,.hits th{padding:8px 2px;font-size:11px}
+  .hits td{font-size:12px}
+  .hits td:last-child{font-size:11px}
+  .trail,#reference{gap:4px 9px}
+  .pair{grid-template-columns:1fr;padding:12px}
+  #matrix th,#totals,#matrix button{font-size:11px}
+  #matrix td{padding:1px}
+  #matrix th:first-child{width:18%}
+  #totals{grid-template-columns:18% repeat(5,1fr)}
+  footer{font-size:11px}
+}
+@media(max-width:375px){
+  #film{font-size:11px;gap:3px}
+  .brand svg{display:none}
+  .group svg{width:15px}
+  .group{gap:2px}
+  .hits td,.hits th,#matrix th,#totals{font-size:10px}
+}
+
+main{display:block;max-width:1120px;padding:34px 32px}
+nav{max-width:1120px}
+.lede{max-width:86ch;font-size:15px;color:var(--muted);margin:8px 0 22px}
+.lab{background:var(--dark);color:white;padding:16px 22px 19px}
+.lab .small{color:#c8cdd1}
+#grid{overflow:auto;margin:10px 0}
+#scan{min-width:598px;border-collapse:separate;border-spacing:3px}
+#scan td:first-child,#scan th:first-child{width:104px;text-align:left}
+#scan td:first-child{font:14px var(--mono)}
+#scan button{display:block;width:100%;text-align:center;font:600 15px/36px var(--mono);letter-spacing:-.3px}
+#scan th button{color:#e1e6ea}
+#scan .normal{background:#354450}
+#scan .crush{background:#276256}
+#scan .error{background:#a23b23}
+#scan td button:hover,#scan td button.on{outline:2px solid var(--hot);outline-offset:-2px;color:white}
+#scan th button.on{color:var(--hot)}
+#controls{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+#controls button{font-size:13px;border-bottom:1px solid #abb3bb;color:#e3e7e9}
+#controls button.active,#controls button:hover{color:var(--hot);border-color:var(--hot)}
+#legend{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:12px;color:#c6d0d8}
+#legend b{font:600 14px var(--mono);margin-right:6px}
+#legend span:nth-child(2) b{color:#83d5b4}#legend span:nth-child(3) b{color:#ff947d}
+#selected{margin:23px 0 7px;font-size:18px}
+#command{display:block;padding:12px 15px;background:var(--paper);font-size:14px}
+#outcome{margin-top:13px;line-height:1.75}
+#evidence{overflow:auto}
+#evidence .hits{min-width:655px}
+#evidence td,#evidence th{font-size:13px;text-align:left}
+#evidence td:nth-child(2){font-family:inherit}
+#evidence th:nth-child(2){width:20%}
+#evidence td:nth-child(5),#evidence th:nth-child(5){width:11%}
+#evidence td:nth-last-child(-n+2),#evidence th:nth-last-child(-n+2){text-align:right}
+#evidence a,.notes a{color:var(--rust);text-decoration:underline;text-underline-offset:3px}
+.notes{border-top:1px solid var(--rule);margin:23px 0;padding:18px 0 0;max-width:100%}
+.notes p{margin:9px 0;color:#3b444a;max-width:104ch}
+.notes small{color:var(--muted);font-size:13px}
+.refs{display:flex;flex-wrap:wrap;gap:9px 20px;margin-top:16px}
+@media(max-width:760px){
+  main{padding:22px 14px}
+  .lab{padding:12px 10px;margin:0 -4px}
+  .lede{font-size:14px}
+  #scan{min-width:522px}
+  #scan td:first-child,#scan th:first-child{width:78px}
+  #scan button,#scan td:first-child{font-size:12px}
+  .lab>.between{display:block}
+  #scan tr>:first-child{position:sticky;left:0;background:var(--dark);z-index:1}
+  #headline{font-size:19px;line-height:1.5}
+  #evidence .hits{min-width:0;table-layout:auto}
+  #evidence .hits th,#evidence .hits td{padding:8px 3px;font-size:11px;overflow-wrap:break-word}
+  #evidence .hits tr>:nth-child(3){display:none}
+  #evidence .hits th:nth-child(2){width:27%}
+  #evidence .hits th:nth-child(5){width:12%}
+  #evidence .hits th:last-child{width:17%}
+  #controltag{line-height:2.5}
+  #grid{scrollbar-color:#79828a var(--dark);scrollbar-width:thin}
+  #controls{gap:6px 11px}
+  #command{font-size:12px}
+}
+</style>
+</head>
+<body>
+<header class="topbar"><nav>
+  <a class="brand" href="./index.html" id="home"><svg width="29" height="26" viewBox="0 0 29 26" fill="none" aria-hidden="true"><path d="M1 2h11L5 13l7 11H1M28 2H17l7 11-7 11h11" stroke="currentColor" stroke-width="2.5"/><path fill="#FFB444" d="M14.5 5.5 19 13l-4.5 7.5L10 13z"/></svg>Rotation Check</a>
+  <span id="mode"></span><div class="navright"><a href="https://github.com/ALTERLK/rotation-check" target="_blank" rel="noopener">GitHub ↗</a><div class="lang"><button id="zh">中文</button><span>/</span><button id="en">EN</button></div></div>
+</nav></header>
+<main>
+  <div class="between context"><a id="back" href="./index.html"></a><span id="tag"></span></div>
+  <h1 id="headline"></h1><p id="lead" class="lede"></p>
+  <section class="lab">
+    <div class="between"><h2 id="labtitle"></h2><span class="small" id="tip"></span></div>
+    <div id="grid"><table id="scan"></table></div>
+    <div class="between" id="legendbar"><div id="legend"></div></div>
+    <div id="controls"><span class="small" id="controltag"></span><button id="attack"></button><button id="skill"></button></div>
+  </section>
+  <section>
+    <h2 id="selected" aria-live="polite"></h2>
+    <code id="command"></code>
+    <div id="evidence"><table id="result" class="hits"></table></div>
+    <p id="outcome"></p>
+  </section>
+  <section class="notes">
+    <h2 id="interpret"></h2>
+    <p id="why"></p>
+    <p id="scope"></p>
+    <small id="method"></small>
+    <div id="refs" class="refs"></div>
+  </section>
+</main>
+<script type="application/json" id="data">{"commit":"b68daff5651393e35736171fffd5a8548ee150e8","digests":{"2.52.0":"9633569fe9fcfc5164fe3fab75c094cb7681bd0901c60303ac480b12ebb331b2","2.52.1":"527c42d45b77d367e90916748138a5f742a96b3261296fd796833b6e55a4c44d","b68daff":"082b7cbc46dc7389766d5de1862598b7657b2c4df5209fcf192d9121d93456fc"},"rows":[{"id":"attack","wait":0,"version":"2.52.0","input":"options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea attack;\n","samples":[{"exit":0,"seed":"9227236771600281782","kind":"normal","actions":[[1,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":26}},{"exit":0,"seed":"8823780193459335546","kind":"normal","actions":[[1,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":26}},{"exit":0,"seed":"4034793031375868216","kind":"normal","actions":[[1,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":26}}]},{"id":"skill","wait":0,"version":"2.52.0","input":"options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:5;\n","samples":[{"exit":0,"seed":"12140290931807688492","kind":"crush","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[93,"skill",""]],"hit":{"abil":"Lumi Million Ton Crush","damage":12186.434774405387,"is_crit":false,"cr":0,"base_dmg":10493.391683595213,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":124}},{"exit":0,"seed":"966820007339302801","kind":"crush","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[93,"skill",""]],"hit":{"abil":"Lumi Million Ton Crush","damage":12186.434774405387,"is_crit":false,"cr":0,"base_dmg":10493.391683595213,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":124}},{"exit":0,"seed":"6068428664830323124","kind":"crush","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[93,"skill",""]],"hit":{"abil":"Lumi Million Ton Crush","damage":12186.434774405387,"is_crit":false,"cr":0,"base_dmg":10493.391683595213,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":124}}]},{"id":"w29","wait":29,"version":"2.52.0","input":"options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(29); linnea attack;\n","samples":[{"exit":0,"seed":"6959874136576981627","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","29"],[119,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":144}},{"exit":0,"seed":"3900843712152949793","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","29"],[119,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":144}},{"exit":0,"seed":"10583855836776392410","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","29"],[119,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":144}}]},{"id":"w30","wait":30,"version":"2.52.0","input":"options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(30); linnea attack;\n","samples":[{"exit":0,"seed":"376415879952996855","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","30"],[120,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":145}},{"exit":0,"seed":"9573646959777507660","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","30"],[120,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":145}},{"exit":0,"seed":"17940305781021805330","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","30"],[120,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":145}}]},{"id":"w31","wait":31,"version":"2.52.0","input":"options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(31); linnea attack;\n","samples":[{"exit":0,"seed":"9335525153675512425","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","31"],[121,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":146}},{"exit":0,"seed":"8269392746216878844","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","31"],[121,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":146}},{"exit":0,"seed":"9863819773870427475","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","31"],[121,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":146}}]},{"id":"w32","wait":32,"version":"2.52.0","input":"options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(32); linnea attack;\n","samples":[{"exit":0,"seed":"14619597827965532937","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","32"],[122,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":147}},{"exit":0,"seed":"8132192104995707349","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","32"],[122,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":147}},{"exit":0,"seed":"11380728095949148515","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","32"],[122,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":147}}]},{"id":"w33","wait":33,"version":"2.52.0","input":"options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(33); linnea attack;\n","samples":[{"exit":0,"seed":"5574875202559283074","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","33"],[123,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":148}},{"exit":0,"seed":"7768263934642432238","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","33"],[123,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":148}},{"exit":0,"seed":"449232930784037318","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","33"],[123,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":148}}]},{"id":"w34","wait":34,"version":"2.52.0","input":"options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(34); linnea attack;\n","samples":[{"exit":0,"seed":"1571249330146355935","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","34"],[124,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":149}},{"exit":0,"seed":"10752509711078987684","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","34"],[124,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":149}},{"exit":0,"seed":"12945168386707200321","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","34"],[124,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":149}}]},{"id":"w35","wait":35,"version":"2.52.0","input":"options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(35); linnea attack;\n","samples":[{"exit":0,"seed":"17592122502601461004","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","35"],[125,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":150}},{"exit":0,"seed":"14370557835547196974","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","35"],[125,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":150}},{"exit":0,"seed":"10371894628391804584","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","35"],[125,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":150}}]},{"id":"w36","wait":36,"version":"2.52.0","input":"options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(36); linnea attack;\n","samples":[{"exit":0,"seed":"7785395037189966908","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","36"],[126,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":151}},{"exit":0,"seed":"14331251198498702043","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","36"],[126,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":151}},{"exit":0,"seed":"14265726325397750239","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","36"],[126,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":151}}]},{"id":"w37","wait":37,"version":"2.52.0","input":"options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(37); linnea attack;\n","samples":[{"exit":0,"seed":"15461016792485927862","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","37"],[127,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":152}},{"exit":0,"seed":"1680396721844965227","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","37"],[127,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":152}},{"exit":0,"seed":"16994045110853235053","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","37"],[127,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":152}}]},{"id":"w38","wait":38,"version":"2.52.0","input":"options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(38); linnea attack;\n","samples":[{"exit":0,"seed":"13784934479176448256","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","38"],[128,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":153}},{"exit":0,"seed":"2717991357916686836","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","38"],[128,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":153}},{"exit":0,"seed":"13477798062716767900","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","38"],[128,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":153}}]},{"id":"w39","wait":39,"version":"2.52.0","input":"options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(39); linnea attack;\n","samples":[{"exit":0,"seed":"14214799211808640031","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","39"],[129,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":154}},{"exit":0,"seed":"1381478282854304559","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","39"],[129,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":154}},{"exit":0,"seed":"5375760341410199172","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","39"],[129,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":154}}]},{"id":"w40","wait":40,"version":"2.52.0","input":"options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(40); linnea attack;\n","samples":[{"exit":0,"seed":"11725610364481145113","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","40"],[130,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":155}},{"exit":0,"seed":"12808901105253135816","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","40"],[130,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":155}},{"exit":0,"seed":"13865533362926281465","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","40"],[130,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":155}}]},{"id":"w41","wait":41,"version":"2.52.0","input":"options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(41); linnea attack;\n","samples":[{"exit":0,"seed":"17473215480221594175","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","41"],[131,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":156}},{"exit":0,"seed":"2175510905300573970","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","41"],[131,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":156}},{"exit":0,"seed":"3030758694075478769","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","41"],[131,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":156}}]},{"id":"attack","wait":0,"version":"2.52.1","input":"options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea attack;\n","samples":[{"exit":0,"seed":"5296390187722394251","kind":"normal","actions":[[1,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":26}},{"exit":0,"seed":"11068444555437005559","kind":"normal","actions":[[1,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":26}},{"exit":0,"seed":"6291394342118388983","kind":"normal","actions":[[1,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":26}}]},{"id":"skill","wait":0,"version":"2.52.1","input":"options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:5;\n","samples":[{"exit":0,"seed":"4550678368204351744","kind":"crush","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[93,"skill",""]],"hit":{"abil":"Lumi Million Ton Crush","damage":12186.434774405387,"is_crit":false,"cr":0,"base_dmg":10493.391683595213,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":124}},{"exit":0,"seed":"1750544954525630538","kind":"crush","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[93,"skill",""]],"hit":{"abil":"Lumi Million Ton Crush","damage":12186.434774405387,"is_crit":false,"cr":0,"base_dmg":10493.391683595213,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":124}},{"exit":0,"seed":"14487861469334711313","kind":"crush","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[93,"skill",""]],"hit":{"abil":"Lumi Million Ton Crush","damage":12186.434774405387,"is_crit":false,"cr":0,"base_dmg":10493.391683595213,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":124}}]},{"id":"w29","wait":29,"version":"2.52.1","input":"options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(29); linnea attack;\n","samples":[{"exit":0,"seed":"5979705083267644538","kind":"crush","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","29"],[119,"attack",""]],"hit":{"abil":"Lumi Million Ton Crush","damage":12186.434774405387,"is_crit":false,"cr":0,"base_dmg":10493.391683595213,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":150}},{"exit":0,"seed":"2022594977427033279","kind":"crush","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","29"],[119,"attack",""]],"hit":{"abil":"Lumi Million Ton Crush","damage":12186.434774405387,"is_crit":false,"cr":0,"base_dmg":10493.391683595213,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":150}},{"exit":0,"seed":"3592941052634831206","kind":"crush","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","29"],[119,"attack",""]],"hit":{"abil":"Lumi Million Ton Crush","damage":12186.434774405387,"is_crit":false,"cr":0,"base_dmg":10493.391683595213,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":150}}]},{"id":"w30","wait":30,"version":"2.52.1","input":"options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(30); linnea attack;\n","samples":[{"exit":0,"seed":"3117049960376011415","kind":"crush","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","30"],[120,"attack",""]],"hit":{"abil":"Lumi Million Ton Crush","damage":12186.434774405387,"is_crit":false,"cr":0,"base_dmg":10493.391683595213,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":151}},{"exit":0,"seed":"11275561828048054921","kind":"crush","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","30"],[120,"attack",""]],"hit":{"abil":"Lumi Million Ton Crush","damage":12186.434774405387,"is_crit":false,"cr":0,"base_dmg":10493.391683595213,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":151}},{"exit":0,"seed":"15368274810567191240","kind":"crush","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","30"],[120,"attack",""]],"hit":{"abil":"Lumi Million Ton Crush","damage":12186.434774405387,"is_crit":false,"cr":0,"base_dmg":10493.391683595213,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":151}}]},{"id":"w31","wait":31,"version":"2.52.1","input":"options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(31); linnea attack;\n","samples":[{"exit":0,"seed":"6587791950336172364","kind":"crush","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","31"],[121,"attack",""]],"hit":{"abil":"Lumi Million Ton Crush","damage":12186.434774405387,"is_crit":false,"cr":0,"base_dmg":10493.391683595213,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":152}},{"exit":0,"seed":"7404161341433895981","kind":"crush","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","31"],[121,"attack",""]],"hit":{"abil":"Lumi Million Ton Crush","damage":12186.434774405387,"is_crit":false,"cr":0,"base_dmg":10493.391683595213,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":152}},{"exit":0,"seed":"5443528676242770198","kind":"crush","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","31"],[121,"attack",""]],"hit":{"abil":"Lumi Million Ton Crush","damage":12186.434774405387,"is_crit":false,"cr":0,"base_dmg":10493.391683595213,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":152}}]},{"id":"w32","wait":32,"version":"2.52.1","input":"options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(32); linnea attack;\n","samples":[{"exit":0,"seed":"12279487140951307925","kind":"crush","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","32"],[122,"attack",""]],"hit":{"abil":"Lumi Million Ton Crush","damage":12186.434774405387,"is_crit":false,"cr":0,"base_dmg":10493.391683595213,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":153}},{"exit":0,"seed":"6415806080625149012","kind":"crush","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","32"],[122,"attack",""]],"hit":{"abil":"Lumi Million Ton Crush","damage":12186.434774405387,"is_crit":false,"cr":0,"base_dmg":10493.391683595213,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":153}},{"exit":0,"seed":"12020830436205622451","kind":"crush","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","32"],[122,"attack",""]],"hit":{"abil":"Lumi Million Ton Crush","damage":12186.434774405387,"is_crit":false,"cr":0,"base_dmg":10493.391683595213,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":153}}]},{"id":"w33","wait":33,"version":"2.52.1","input":"options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(33); linnea attack;\n","samples":[{"exit":0,"seed":"2836994088917304935","kind":"crush","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","33"],[123,"attack",""]],"hit":{"abil":"Lumi Million Ton Crush","damage":12186.434774405387,"is_crit":false,"cr":0,"base_dmg":10493.391683595213,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":154}},{"exit":0,"seed":"3344613888604720881","kind":"crush","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","33"],[123,"attack",""]],"hit":{"abil":"Lumi Million Ton Crush","damage":12186.434774405387,"is_crit":false,"cr":0,"base_dmg":10493.391683595213,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":154}},{"exit":0,"seed":"8021832235196903512","kind":"crush","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","33"],[123,"attack",""]],"hit":{"abil":"Lumi Million Ton Crush","damage":12186.434774405387,"is_crit":false,"cr":0,"base_dmg":10493.391683595213,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":154}}]},{"id":"w34","wait":34,"version":"2.52.1","input":"options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(34); linnea attack;\n","samples":[{"exit":0,"seed":"15959879934705245185","kind":"crush","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","34"],[124,"attack",""]],"hit":{"abil":"Lumi Million Ton Crush","damage":12186.434774405387,"is_crit":false,"cr":0,"base_dmg":10493.391683595213,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":155}},{"exit":0,"seed":"9498208466564584887","kind":"crush","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","34"],[124,"attack",""]],"hit":{"abil":"Lumi Million Ton Crush","damage":12186.434774405387,"is_crit":false,"cr":0,"base_dmg":10493.391683595213,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":155}},{"exit":0,"seed":"2627083125583796576","kind":"crush","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","34"],[124,"attack",""]],"hit":{"abil":"Lumi Million Ton Crush","damage":12186.434774405387,"is_crit":false,"cr":0,"base_dmg":10493.391683595213,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":155}}]},{"id":"w35","wait":35,"version":"2.52.1","input":"options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(35); linnea attack;\n","samples":[{"exit":1,"error":"unexpected charges less than 0"},{"exit":1,"error":"unexpected charges less than 0"},{"exit":1,"error":"unexpected charges less than 0"}]},{"id":"w36","wait":36,"version":"2.52.1","input":"options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(36); linnea attack;\n","samples":[{"exit":0,"seed":"1136093321964068885","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","36"],[126,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":151}},{"exit":0,"seed":"2360049305411777219","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","36"],[126,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":151}},{"exit":0,"seed":"8748047191776945391","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","36"],[126,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":151}}]},{"id":"w37","wait":37,"version":"2.52.1","input":"options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(37); linnea attack;\n","samples":[{"exit":0,"seed":"14055274681365685773","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","37"],[127,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":152}},{"exit":0,"seed":"5904034806544457177","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","37"],[127,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":152}},{"exit":0,"seed":"10400671009632290940","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","37"],[127,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":152}}]},{"id":"w38","wait":38,"version":"2.52.1","input":"options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(38); linnea attack;\n","samples":[{"exit":0,"seed":"2261143088520334065","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","38"],[128,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":153}},{"exit":0,"seed":"4953796396773740919","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","38"],[128,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":153}},{"exit":0,"seed":"13597790302043509132","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","38"],[128,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":153}}]},{"id":"w39","wait":39,"version":"2.52.1","input":"options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(39); linnea attack;\n","samples":[{"exit":0,"seed":"5036099036341620945","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","39"],[129,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":154}},{"exit":0,"seed":"14173273672391965032","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","39"],[129,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":154}},{"exit":0,"seed":"3343573246879432743","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","39"],[129,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":154}}]},{"id":"w40","wait":40,"version":"2.52.1","input":"options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(40); linnea attack;\n","samples":[{"exit":0,"seed":"4782003280843710159","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","40"],[130,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":155}},{"exit":0,"seed":"1283893308789353779","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","40"],[130,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":155}},{"exit":0,"seed":"15939191305680445882","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","40"],[130,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":155}}]},{"id":"w41","wait":41,"version":"2.52.1","input":"options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(41); linnea attack;\n","samples":[{"exit":0,"seed":"9098533298870575923","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","41"],[131,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":156}},{"exit":0,"seed":"18309937025871617674","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","41"],[131,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":156}},{"exit":0,"seed":"9090506709646012706","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","41"],[131,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":156}}]},{"id":"attack","wait":0,"version":"b68daff","input":"options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea attack;\n","samples":[{"exit":0,"seed":"4895242863389568663","kind":"normal","actions":[[1,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":26}},{"exit":0,"seed":"5577748646780007329","kind":"normal","actions":[[1,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":26}},{"exit":0,"seed":"6594796930999100283","kind":"normal","actions":[[1,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":26}}]},{"id":"skill","wait":0,"version":"b68daff","input":"options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:5;\n","samples":[{"exit":0,"seed":"18124844133084492221","kind":"crush","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[93,"skill",""]],"hit":{"abil":"Lumi Million Ton Crush","damage":12186.434774405387,"is_crit":false,"cr":0,"base_dmg":10493.391683595213,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":124}},{"exit":0,"seed":"16702197714639488311","kind":"crush","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[93,"skill",""]],"hit":{"abil":"Lumi Million Ton Crush","damage":12186.434774405387,"is_crit":false,"cr":0,"base_dmg":10493.391683595213,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":124}},{"exit":0,"seed":"14679571279615930796","kind":"crush","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[93,"skill",""]],"hit":{"abil":"Lumi Million Ton Crush","damage":12186.434774405387,"is_crit":false,"cr":0,"base_dmg":10493.391683595213,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":124}}]},{"id":"w29","wait":29,"version":"b68daff","input":"options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(29); linnea attack;\n","samples":[{"exit":0,"seed":"6375101938359966926","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","29"],[119,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":144}},{"exit":0,"seed":"5685455164134890736","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","29"],[119,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":144}},{"exit":0,"seed":"14212114505865333463","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","29"],[119,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":144}}]},{"id":"w30","wait":30,"version":"b68daff","input":"options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(30); linnea attack;\n","samples":[{"exit":0,"seed":"12892382726186874611","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","30"],[120,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":145}},{"exit":0,"seed":"7879258788342170964","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","30"],[120,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":145}},{"exit":0,"seed":"1167452349007857629","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","30"],[120,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":145}}]},{"id":"w31","wait":31,"version":"b68daff","input":"options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(31); linnea attack;\n","samples":[{"exit":0,"seed":"8046133568373391605","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","31"],[121,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":146}},{"exit":0,"seed":"1135877555328096573","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","31"],[121,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":146}},{"exit":0,"seed":"17308063567423896987","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","31"],[121,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":146}}]},{"id":"w32","wait":32,"version":"b68daff","input":"options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(32); linnea attack;\n","samples":[{"exit":0,"seed":"4050247556472054577","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","32"],[122,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":147}},{"exit":0,"seed":"15570973871473004851","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","32"],[122,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":147}},{"exit":0,"seed":"6814523462564822201","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","32"],[122,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":147}}]},{"id":"w33","wait":33,"version":"b68daff","input":"options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(33); linnea attack;\n","samples":[{"exit":0,"seed":"15204142623985796137","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","33"],[123,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":148}},{"exit":0,"seed":"9087373654589014303","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","33"],[123,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":148}},{"exit":0,"seed":"4941870337531832423","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","33"],[123,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":148}}]},{"id":"w34","wait":34,"version":"b68daff","input":"options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(34); linnea attack;\n","samples":[{"exit":0,"seed":"25857175071155712","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","34"],[124,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":149}},{"exit":0,"seed":"16623564014074245141","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","34"],[124,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":149}},{"exit":0,"seed":"8307225287845189570","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","34"],[124,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":149}}]},{"id":"w35","wait":35,"version":"b68daff","input":"options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(35); linnea attack;\n","samples":[{"exit":0,"seed":"16030931931909688452","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","35"],[125,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":150}},{"exit":0,"seed":"16366553987723620093","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","35"],[125,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":150}},{"exit":0,"seed":"14235919988594170260","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","35"],[125,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":150}}]},{"id":"w36","wait":36,"version":"b68daff","input":"options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(36); linnea attack;\n","samples":[{"exit":0,"seed":"10926570409383568686","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","36"],[126,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":151}},{"exit":0,"seed":"10250356580613913019","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","36"],[126,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":151}},{"exit":0,"seed":"3095647007017038227","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","36"],[126,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":151}}]},{"id":"w37","wait":37,"version":"b68daff","input":"options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(37); linnea attack;\n","samples":[{"exit":0,"seed":"6200503116762758163","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","37"],[127,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":152}},{"exit":0,"seed":"1551977894074659660","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","37"],[127,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":152}},{"exit":0,"seed":"3837674552734049909","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","37"],[127,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":152}}]},{"id":"w38","wait":38,"version":"b68daff","input":"options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(38); linnea attack;\n","samples":[{"exit":0,"seed":"12614606754357093206","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","38"],[128,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":153}},{"exit":0,"seed":"11404079067336982286","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","38"],[128,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":153}},{"exit":0,"seed":"8576914620032966527","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","38"],[128,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":153}}]},{"id":"w39","wait":39,"version":"b68daff","input":"options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(39); linnea attack;\n","samples":[{"exit":0,"seed":"795319408632722172","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","39"],[129,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":154}},{"exit":0,"seed":"2600687941189559270","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","39"],[129,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":154}},{"exit":0,"seed":"8235329100152455310","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","39"],[129,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":154}}]},{"id":"w40","wait":40,"version":"b68daff","input":"options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(40); linnea attack;\n","samples":[{"exit":0,"seed":"542986901266002318","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","40"],[130,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":155}},{"exit":0,"seed":"9583041062522981081","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","40"],[130,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":155}},{"exit":0,"seed":"5068811746385421693","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","40"],[130,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":155}}]},{"id":"w41","wait":41,"version":"b68daff","input":"options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(41); linnea attack;\n","samples":[{"exit":0,"seed":"12726584911589077193","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","41"],[131,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":156}},{"exit":0,"seed":"12167784603907647368","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","41"],[131,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":156}},{"exit":0,"seed":"4345487202532157911","kind":"normal","actions":[[1,"skill",""],[45,"skill",""],[61,"skill",""],[77,"skill",""],[90,"wait","41"],[131,"attack",""]],"hit":{"abil":"Normal 0","damage":171.54733184231893,"is_crit":false,"cr":0,"base_dmg":391.2483006930081,"bonus_dmg":0,"em":45.344707830000004,"flat_def":0,"frame":156}}]}]}</script>
+<script>
+"use strict";
+const $=x=>document.getElementById(x);
+const data=JSON.parse($("data").textContent);
+const params=new URLSearchParams(location.search);
+const versions=Object.keys(data.digests);
+const cases=data.rows.filter(r=>r.version===versions[0]);
+const waits=cases.filter(c=>c.wait);
+const rowsFor=id=>data.rows.filter(r=>r.id===id);
+const repo="https://github.com/ALTERLK/rotation-check/blob/main/";
+const upstream="https://github.com/genshinsim/gcsim/";
+const builds=v=>v.includes(".")?"v"+v:v;
+const classify=r=>r.samples[0].kind||"error";
+const sym={normal:"N",crush:"C",error:"!"};
+let en=params.get("lang")==="en";
+let id=cases.some(c=>c.id===params.get("probe"))?params.get("probe"):"w35";
+const tr=(z,e)=>en?e:z;
+const set=(key,z,e)=>$(key).textContent=tr(z,e);
+function el(tag,s,cls){
+ const e=document.createElement(tag);e.textContent=s??"";
+ if(cls)e.className=cls;
+ return e;
+}
+function link(s,url){
+ const e=el("a",s);e.href=url;e.target="_blank";e.rel="noopener";return e;
+}
+function name(k){
+ return {normal:tr("普通攻击","Normal hit"),crush:tr("露米强化攻击","Lumi crush"),error:tr("执行报错","Execution error")}[k];
+}
+function cell(c,v){
+ const r=v&&rowsFor(c.id).find(x=>x.version===v);
+ const state=r&&classify(r);
+ const b=el("button",r?sym[state]:String(c.wait),state);
+ b.dataset.probe=c.id;
+ const title=(r?builds(v)+" · ":"")+"wait("+c.wait+")"+(r?" · "+name(state):"");
+ b.setAttribute("aria-label",title);
+ b.title=title;b.onclick=()=>choose(c.id);
+ const slot=el(r?"td":"th");slot.append(b);return slot;
+}
+function draw(){
+ const h=el("tr");h.append(el("th","wait(f)"),...waits.map(c=>cell(c)));
+ $("scan").replaceChildren(h);
+ for(const v of versions){
+  const row=el("tr");row.append(el("td",builds(v)),...waits.map(c=>cell(c,v)));
+  $("scan").append(row);
+ }
+ $("legend").replaceChildren(...Object.keys(sym).map(k=>{
+  const e=el("span",name(k));e.prepend(el("b",sym[k]));return e;
+ }));
+}
+function choose(next){
+ id=next;
+ const samples=rowsFor(id);
+ document.querySelectorAll("[data-probe]").forEach(b=>{
+  b.classList.toggle("on",b.dataset.probe===id);
+  b.setAttribute("aria-pressed",b.dataset.probe===id);
+ });
+ for(const key of ["attack","skill"]){
+  $(key).classList.toggle("active",key===id);
+  $(key).setAttribute("aria-pressed",key===id);
+ }
+ const w=samples[0].wait;
+ $("selected").textContent=w?"wait("+w+")  /  "+tr("逐版本记录","Build observations"):$(id).textContent;
+ $("command").textContent=samples[0].input.trim().split("\n").at(-1);
+ const head=el("tr");
+ const columns=tr(["构建","首个命中","末次操作帧","命中帧","重复","存档"],["Build","First hit","Last action","Hit frame","Runs","Trace"]);
+ for(const c of columns)head.append(el("th",c));
+ $("result").replaceChildren(head);
+ for(const r of samples){
+  const sample=r.samples[0],state=classify(r);
+  const line=el("tr");
+  line.append(el("td",builds(r.version)),el("td",name(state),sample.exit?"fail":""),el("td",sample.exit?"—":"F"+sample.actions.at(-1)[0]),
+    el("td",sample.exit?"—":"F"+sample.hit.frame),el("td",r.samples.filter(x=>(x.kind||"error")===state).length+"/"+r.samples.length));
+  const path=sample.exit?"results.json":r.version+"/"+id+".json";
+  const source=el("td");
+  source.append(link(sample.exit?tr("返回码","Exit code"):tr("首轮日志","Sample"),repo+"evidence/linnea/"+path));
+  line.append(source);$("result").append(line);
+ }
+ const middle=classify(samples[1]);
+ if(!w)set("outcome","两组对照在三个构建中都稳定。单独普攻产生普通命中，连续五次战技触发露米强化攻击。","The controls are stable across all three builds. Attack alone gives a normal hit. Five consecutive skills trigger Lumi’s crush.");
+ else if(middle==="error")set("outcome","v2.52.1 的三次运行均以返回码 1 结束，提示技能可用次数小于零。没有完整日志，无法给出实际出手帧或伤害。另两个构建均在 F150 记录到普攻。","All three v2.52.1 runs exited with code 1 and reported a negative charge count. No complete trace exists for those runs. Both other builds recorded a normal hit at F150.");
+ else if(middle==="crush")set("outcome","最后一条指令都是 attack。只有 v2.52.1 把这次指令当成重施战技，另外两个构建均记录到普通攻击。","Each script ends in attack. Only v2.52.1 treats it as a skill recast. Both other builds record a normal hit.");
+ else set("outcome","这个等待值下，三个构建的首个命中均为普攻。选择相邻的等待值，检查行为变化发生在哪一步。","At this wait, all three builds record a normal hit. Compare the adjacent values to locate the transition.");
+ if(location.protocol!=="file:"){
+  const url=new URL(location.href);
+  url.searchParams.set("lang",en?"en":"zh");url.searchParams.set("probe",id);
+  history.replaceState(null,"",url);
+ }
+}
+function render(){
+ $("en").setAttribute("aria-pressed",en);$("zh").setAttribute("aria-pressed",!en);
+ document.documentElement.lang=en?"en":"zh-CN";
+ document.title="Rotation Check · "+tr("莉奈娅重施时序","Linnea recast timing");
+ $("home").href=$("back").href="./index.html"+(en?"?lang=en":"");
+ set("back","← 返回 24 个回归用例","← Back to 24 regression cases");
+ set("tag","独立实验  /  gcsim","Separate experiment  /  gcsim");
+ set("mode","gcsim  /  边界测试","gcsim  /  Timing boundaries");
+ set("headline","莉奈娅重施战技后，普攻如何判定？","After four skills, what does Linnea’s next attack do?");
+ set("lead","固定莉奈娅、猎弓、0% 暴击率和单个目标。只改变第四次战技和普攻之间的等待参数。对比两个发布版本和一个后续源码构建。","Keep Linnea, a Hunter’s Bow, 0% CRIT Rate and one target fixed. Change only the wait parameter between the fourth skill and the attack. Compare two releases with one later source build.");
+ set("labtitle","13 个连续等待值","13 consecutive waits");
+ set("tip","选择一列，查看命中和日志","Select a column to inspect the hits");
+ set("controltag","对照","Controls");
+ set("attack","单独普攻","Attack alone");set("skill","连续五次战技","Five skills");
+ set("interpret","为什么要按版本解释结果","Why the build matters");
+ set("why","v2.52.1 将重施期间的 attack 作为触发战技的输入。12 月 22 日合并的 #3306 调整了重施时间和冷却逻辑，并将 attack 定义为普攻动作。沿用旧版预期会把有意的语义变更误判为回归。","In v2.52.1, attack can trigger a recast. On 22 December, #3306 changed cooldown and recast timing and redefined attack as an action. Applying the older expectation to that build would flag an intentional change as a regression.");
+ set("scope","wait(f) 是脚本参数，和相邻操作的实际帧差不同。这里只比较模拟器行为，不能推出正式服的输入窗口，也无法把变化归因于某一个代码改动。","wait(f) is a script parameter. It differs from the elapsed time between executed actions. These observations do not establish in-game timing or isolate the effect of an individual code change.");
+ set("method","每个构建各跑 13 个等待值和 2 个对照，每项重复 3 次。共 135 次，其中 132 次生成完整记录，3 次执行报错。与主报告的 360 次回放分开统计。","Each build ran 13 waits and two controls three times. Of 135 executions, 132 produced complete traces and three returned errors. These are separate from the main report’s 360 replays.");
+ $("refs").replaceChildren(link("#3304 ↗",upstream+"pull/3304"),link("#3306 ↗",upstream+"pull/3306"),link("b68daff ↗",upstream+"commit/"+data.commit),link("boundary.py ↗",repo+"boundary.py"),link("results.json ↗",repo+"evidence/linnea/results.json"));
+ draw();choose(id);
+ const col=document.querySelector("#scan th button.on");
+ if(col)$("grid").scrollLeft+=col.getBoundingClientRect().left-$("grid").getBoundingClientRect().left-$("grid").clientWidth*.5-25;
+}
+$("zh").onclick=()=>{en=false;render()};
+$("en").onclick=()=>{en=true;render()};
+$("attack").onclick=()=>choose("attack");
+$("skill").onclick=()=>choose("skill");
+render();
+</script>
+</body>
+</html>

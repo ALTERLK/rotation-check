@@ -4,7 +4,7 @@
 
 面向《原神》社区模拟器 [gcsim](https://github.com/genshinsim/gcsim) 的战斗数值回归工具。用 **24 个场景**在 **5 个发布版本**中回放同一套操作，逐帧对比命中和伤害，复现了 **4 个已修复的问题**。
 
-**[打开交互报告](https://alterlk.github.io/rotation-check/)**　·　[观看 38 秒演示](https://alterlk.github.io/rotation-check/?lang=zh#video)　·　[下载 MP4](https://raw.githubusercontent.com/ALTERLK/rotation-check/main/docs/media/walkthrough-zh.mp4)　·　[查看实测数据](evidence/report.json)
+**[打开交互报告](https://alterlk.github.io/rotation-check/)**　·　[观看 38 秒演示](https://alterlk.github.io/rotation-check/?lang=zh#video)　·　[莉奈娅时序实验](https://alterlk.github.io/rotation-check/linnea.html)　·　[下载 MP4](https://raw.githubusercontent.com/ALTERLK/rotation-check/main/docs/media/walkthrough-zh.mp4)　·　[查看实测数据](evidence/report.json)
 
 [![Rotation Check 中文演示。烟绯离场后，两个版本在第 176 帧打出不同的重击伤害。](docs/media/report-zh.png)](https://alterlk.github.io/rotation-check/?case=Y1)
 
@@ -39,6 +39,42 @@ Y1 的伤害加成从 **75.8% 回落到 24.0%**。Y4 排除了基础伤害变化
 24 个场景包含 12 个触发用例、10 个正常对照和 2 个基础面板参照。每个版本各运行 3 轮，共 **120 个版本与场景组合、360 次回放**。10 个正常对照在 5 个版本中均通过。
 
 这些用例依据社区模拟器的已知修复设计。结果仅适用于所列输入，不能据此推断正式游戏客户端存在相同问题，或估计新缺陷的检出率。
+
+## 莉奈娅的普攻会被判成战技吗？
+
+[打开时序对照表](https://alterlk.github.io/rotation-check/linnea.html)　·　[实验代码](boundary.py)　·　[每轮记录](evidence/linnea/results.json)
+
+莉奈娅连续施放四次战技后，改变最后一次普攻前的等待值。三个构建各跑 13 个连续取值和 2 个对照，每项重复 3 次。
+
+| 模拟器构建 | wait(34) | wait(35) | wait(36) |
+|---|---|---|---|
+| v2.52.0 | 普攻 | 普攻 | 普攻 |
+| v2.52.1 | 露米强化攻击 | **3 次均执行报错** | 普攻 |
+| [b68daff](https://github.com/genshinsim/gcsim/commit/b68daff5651393e35736171fffd5a8548ee150e8) 源码构建 | 普攻 | 普攻 | 普攻 |
+
+[上游 #3304](https://github.com/genshinsim/gcsim/pull/3304) 让普攻可以触发重施。[后续 #3306](https://github.com/genshinsim/gcsim/pull/3306) 同时调整了重施和冷却时间，并将 `attack` 解释为普攻动作。前后版本的预期因此不同。这里记录观测结果，不据此归因到单行修改。
+
+这组实验独立于主报告。**135 次执行**中 132 次有完整记录，3 次在同一输入下返回 1，提示技能可用次数小于零。执行失败没有命中日志，没有用零伤害替代。`wait` 是脚本参数，与两次操作间的实际帧数不等。
+
+<details>
+<summary>核验记录和复跑时序实验</summary>
+
+运行 `python boundary.py` 即可离线核对记录。仓库保存了 44 份成功组合的首轮日志，以及每次执行的关键字段或错误摘要。运行 `python boundary.py --export` 可更新实验页面。
+
+要实际复跑，以下命令假定仓库目录为 `rotation-check`，使用独立的同级目录编译上游。存档使用 Windows x64 和 Go 1.27.5。新结果写入 `out/linnea`，已存在时请用 `--out` 指定其他目录。
+
+```sh
+python fetch.py 2.52.0
+python fetch.py 2.52.1
+git clone https://github.com/genshinsim/gcsim.git ../gcsim-src
+git -C ../gcsim-src checkout --detach b68daff5651393e35736171fffd5a8548ee150e8
+cd ../gcsim-src
+go build -mod=readonly -trimpath -buildvcs=false -o gcsim-b68daff.exe ./cmd/gcsim
+cd ../rotation-check
+python boundary.py --source-build ../gcsim-src/gcsim-b68daff.exe
+```
+
+</details>
 
 ## 如何判定
 

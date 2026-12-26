@@ -5,3 +5,5 @@ evidence/samples/** linguist-generated=true
 evidence/report.json linguist-generated=true
 evidence/junit.xml linguist-generated=true
 docs/index.html linguist-generated=true
+evidence/linnea/** linguist-generated=true
+docs/linnea.html linguist-generated=true

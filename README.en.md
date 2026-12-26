@@ -4,7 +4,7 @@
 
 Rotation Check tests [gcsim](https://github.com/genshinsim/gcsim), a community combat simulator for Genshin Impact. It replays **24 scenarios across five releases** and reproduces four historical defects. Compare individual hits to see where damage calculations diverge.
 
-**[Explore the report](https://alterlk.github.io/rotation-check/?lang=en)** · [Watch the 38-second walkthrough](https://alterlk.github.io/rotation-check/?lang=en#video) · [Download the MP4](https://raw.githubusercontent.com/ALTERLK/rotation-check/main/docs/media/walkthrough-en.mp4) · [View the results](evidence/report.json)
+**[Explore the report](https://alterlk.github.io/rotation-check/?lang=en)** · [Watch the 38-second walkthrough](https://alterlk.github.io/rotation-check/?lang=en#video) · [Linnea timing study](https://alterlk.github.io/rotation-check/linnea.html?lang=en) · [Download the MP4](https://raw.githubusercontent.com/ALTERLK/rotation-check/main/docs/media/walkthrough-en.mp4) · [View the results](evidence/report.json)
 
 [![The English report compares Yanfei’s charged hit at frame 176 across two gcsim releases.](docs/media/report-en.png)](https://alterlk.github.io/rotation-check/?lang=en&case=Y1)
 
@@ -39,6 +39,42 @@ Each cell counts failures among six scenarios. Select a mechanic to inspect the 
 The 24 scenarios include 12 triggers, 10 unaffected controls and two base-stat references. Three repetitions of each release and scenario give **120 distinct combinations and 360 replays**. All ten unaffected controls passed in every release.
 
 The scenarios target known fixes in a community simulator. The results apply only to these inputs. They cannot establish how the game client behaves or estimate detection rates for unseen bugs.
+
+## When does a normal attack trigger a skill recast?
+
+[Explore the timing study](https://alterlk.github.io/rotation-check/linnea.html?lang=en) · [Source](boundary.py) · [All observations](evidence/linnea/results.json)
+
+After four consecutive skills, vary the wait before Linnea’s next attack. Each of the three builds ran 13 consecutive wait values and two controls, three times each.
+
+| Build | wait(34) | wait(35) | wait(36) |
+|---|---|---|---|
+| v2.52.0 | Normal hit | Normal hit | Normal hit |
+| v2.52.1 | Lumi crush | **3 execution errors** | Normal hit |
+| [b68daff](https://github.com/genshinsim/gcsim/commit/b68daff5651393e35736171fffd5a8548ee150e8) source build | Normal hit | Normal hit | Normal hit |
+
+[Upstream #3304](https://github.com/genshinsim/gcsim/pull/3304) allowed a normal attack to trigger a recast. [Follow-up #3306](https://github.com/genshinsim/gcsim/pull/3306) changed cooldown and recast timing and interpreted `attack` as a normal attack action. Expectations change with that definition. This comparison cannot isolate the contribution of any one code change.
+
+These **135 executions** are separate from the main report. 132 produced complete traces. Three runs with the same input exited with code 1 and reported a negative charge count. They have no hit data. The wait parameter differs from the elapsed frames between actions.
+
+<details>
+<summary>Verify or repeat this experiment</summary>
+
+Run `python boundary.py` to verify the archive offline. It contains a first-run trace for each of the 44 successful combinations, plus observations or an error summary for every run. Run `python boundary.py --export` to regenerate the study page.
+
+To run the experiment again, start in a directory named `rotation-check`. These commands build the upstream CLI in a separate sibling directory. The archived source build used Go 1.27.5 on Windows x64. The output directory must be new. Use `--out` to change the default of `out/linnea`.
+
+```sh
+python fetch.py 2.52.0
+python fetch.py 2.52.1
+git clone https://github.com/genshinsim/gcsim.git ../gcsim-src
+git -C ../gcsim-src checkout --detach b68daff5651393e35736171fffd5a8548ee150e8
+cd ../gcsim-src
+go build -mod=readonly -trimpath -buildvcs=false -o gcsim-b68daff.exe ./cmd/gcsim
+cd ../rotation-check
+python boundary.py --source-build ../gcsim-src/gcsim-b68daff.exe
+```
+
+</details>
 
 ## How a verdict is computed
 

@@ -1,0 +1,6448 @@
+{
+  "commit": "b68daff5651393e35736171fffd5a8548ee150e8",
+  "digests": {
+    "2.52.0": "9633569fe9fcfc5164fe3fab75c094cb7681bd0901c60303ac480b12ebb331b2",
+    "2.52.1": "527c42d45b77d367e90916748138a5f742a96b3261296fd796833b6e55a4c44d",
+    "b68daff": "082b7cbc46dc7389766d5de1862598b7657b2c4df5209fcf192d9121d93456fc"
+  },
+  "rows": [
+    {
+      "id": "attack",
+      "wait": 0,
+      "version": "2.52.0",
+      "input": "options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea attack;\n",
+      "samples": [
+        {
+          "exit": 0,
+          "seed": "9227236771600281782",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 26
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "8823780193459335546",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 26
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "4034793031375868216",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 26
+          }
+        }
+      ]
+    },
+    {
+      "id": "skill",
+      "wait": 0,
+      "version": "2.52.0",
+      "input": "options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:5;\n",
+      "samples": [
+        {
+          "exit": 0,
+          "seed": "12140290931807688492",
+          "kind": "crush",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              93,
+              "skill",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Lumi Million Ton Crush",
+            "damage": 12186.434774405387,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 10493.391683595213,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 124
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "966820007339302801",
+          "kind": "crush",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              93,
+              "skill",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Lumi Million Ton Crush",
+            "damage": 12186.434774405387,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 10493.391683595213,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 124
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "6068428664830323124",
+          "kind": "crush",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              93,
+              "skill",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Lumi Million Ton Crush",
+            "damage": 12186.434774405387,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 10493.391683595213,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 124
+          }
+        }
+      ]
+    },
+    {
+      "id": "w29",
+      "wait": 29,
+      "version": "2.52.0",
+      "input": "options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(29); linnea attack;\n",
+      "samples": [
+        {
+          "exit": 0,
+          "seed": "6959874136576981627",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "29"
+            ],
+            [
+              119,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 144
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "3900843712152949793",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "29"
+            ],
+            [
+              119,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 144
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "10583855836776392410",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "29"
+            ],
+            [
+              119,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 144
+          }
+        }
+      ]
+    },
+    {
+      "id": "w30",
+      "wait": 30,
+      "version": "2.52.0",
+      "input": "options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(30); linnea attack;\n",
+      "samples": [
+        {
+          "exit": 0,
+          "seed": "376415879952996855",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "30"
+            ],
+            [
+              120,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 145
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "9573646959777507660",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "30"
+            ],
+            [
+              120,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 145
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "17940305781021805330",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "30"
+            ],
+            [
+              120,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 145
+          }
+        }
+      ]
+    },
+    {
+      "id": "w31",
+      "wait": 31,
+      "version": "2.52.0",
+      "input": "options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(31); linnea attack;\n",
+      "samples": [
+        {
+          "exit": 0,
+          "seed": "9335525153675512425",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "31"
+            ],
+            [
+              121,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 146
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "8269392746216878844",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "31"
+            ],
+            [
+              121,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 146
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "9863819773870427475",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "31"
+            ],
+            [
+              121,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 146
+          }
+        }
+      ]
+    },
+    {
+      "id": "w32",
+      "wait": 32,
+      "version": "2.52.0",
+      "input": "options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(32); linnea attack;\n",
+      "samples": [
+        {
+          "exit": 0,
+          "seed": "14619597827965532937",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "32"
+            ],
+            [
+              122,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 147
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "8132192104995707349",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "32"
+            ],
+            [
+              122,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 147
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "11380728095949148515",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "32"
+            ],
+            [
+              122,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 147
+          }
+        }
+      ]
+    },
+    {
+      "id": "w33",
+      "wait": 33,
+      "version": "2.52.0",
+      "input": "options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(33); linnea attack;\n",
+      "samples": [
+        {
+          "exit": 0,
+          "seed": "5574875202559283074",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "33"
+            ],
+            [
+              123,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 148
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "7768263934642432238",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "33"
+            ],
+            [
+              123,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 148
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "449232930784037318",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "33"
+            ],
+            [
+              123,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 148
+          }
+        }
+      ]
+    },
+    {
+      "id": "w34",
+      "wait": 34,
+      "version": "2.52.0",
+      "input": "options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(34); linnea attack;\n",
+      "samples": [
+        {
+          "exit": 0,
+          "seed": "1571249330146355935",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "34"
+            ],
+            [
+              124,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 149
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "10752509711078987684",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "34"
+            ],
+            [
+              124,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 149
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "12945168386707200321",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "34"
+            ],
+            [
+              124,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 149
+          }
+        }
+      ]
+    },
+    {
+      "id": "w35",
+      "wait": 35,
+      "version": "2.52.0",
+      "input": "options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(35); linnea attack;\n",
+      "samples": [
+        {
+          "exit": 0,
+          "seed": "17592122502601461004",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "35"
+            ],
+            [
+              125,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 150
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "14370557835547196974",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "35"
+            ],
+            [
+              125,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 150
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "10371894628391804584",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "35"
+            ],
+            [
+              125,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 150
+          }
+        }
+      ]
+    },
+    {
+      "id": "w36",
+      "wait": 36,
+      "version": "2.52.0",
+      "input": "options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(36); linnea attack;\n",
+      "samples": [
+        {
+          "exit": 0,
+          "seed": "7785395037189966908",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "36"
+            ],
+            [
+              126,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 151
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "14331251198498702043",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "36"
+            ],
+            [
+              126,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 151
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "14265726325397750239",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "36"
+            ],
+            [
+              126,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 151
+          }
+        }
+      ]
+    },
+    {
+      "id": "w37",
+      "wait": 37,
+      "version": "2.52.0",
+      "input": "options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(37); linnea attack;\n",
+      "samples": [
+        {
+          "exit": 0,
+          "seed": "15461016792485927862",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "37"
+            ],
+            [
+              127,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 152
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "1680396721844965227",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "37"
+            ],
+            [
+              127,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 152
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "16994045110853235053",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "37"
+            ],
+            [
+              127,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 152
+          }
+        }
+      ]
+    },
+    {
+      "id": "w38",
+      "wait": 38,
+      "version": "2.52.0",
+      "input": "options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(38); linnea attack;\n",
+      "samples": [
+        {
+          "exit": 0,
+          "seed": "13784934479176448256",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "38"
+            ],
+            [
+              128,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 153
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "2717991357916686836",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "38"
+            ],
+            [
+              128,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 153
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "13477798062716767900",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "38"
+            ],
+            [
+              128,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 153
+          }
+        }
+      ]
+    },
+    {
+      "id": "w39",
+      "wait": 39,
+      "version": "2.52.0",
+      "input": "options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(39); linnea attack;\n",
+      "samples": [
+        {
+          "exit": 0,
+          "seed": "14214799211808640031",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "39"
+            ],
+            [
+              129,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 154
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "1381478282854304559",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "39"
+            ],
+            [
+              129,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 154
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "5375760341410199172",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "39"
+            ],
+            [
+              129,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 154
+          }
+        }
+      ]
+    },
+    {
+      "id": "w40",
+      "wait": 40,
+      "version": "2.52.0",
+      "input": "options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(40); linnea attack;\n",
+      "samples": [
+        {
+          "exit": 0,
+          "seed": "11725610364481145113",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "40"
+            ],
+            [
+              130,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 155
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "12808901105253135816",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "40"
+            ],
+            [
+              130,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 155
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "13865533362926281465",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "40"
+            ],
+            [
+              130,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 155
+          }
+        }
+      ]
+    },
+    {
+      "id": "w41",
+      "wait": 41,
+      "version": "2.52.0",
+      "input": "options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(41); linnea attack;\n",
+      "samples": [
+        {
+          "exit": 0,
+          "seed": "17473215480221594175",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "41"
+            ],
+            [
+              131,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 156
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "2175510905300573970",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "41"
+            ],
+            [
+              131,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 156
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "3030758694075478769",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "41"
+            ],
+            [
+              131,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 156
+          }
+        }
+      ]
+    },
+    {
+      "id": "attack",
+      "wait": 0,
+      "version": "2.52.1",
+      "input": "options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea attack;\n",
+      "samples": [
+        {
+          "exit": 0,
+          "seed": "5296390187722394251",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 26
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "11068444555437005559",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 26
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "6291394342118388983",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 26
+          }
+        }
+      ]
+    },
+    {
+      "id": "skill",
+      "wait": 0,
+      "version": "2.52.1",
+      "input": "options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:5;\n",
+      "samples": [
+        {
+          "exit": 0,
+          "seed": "4550678368204351744",
+          "kind": "crush",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              93,
+              "skill",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Lumi Million Ton Crush",
+            "damage": 12186.434774405387,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 10493.391683595213,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 124
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "1750544954525630538",
+          "kind": "crush",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              93,
+              "skill",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Lumi Million Ton Crush",
+            "damage": 12186.434774405387,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 10493.391683595213,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 124
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "14487861469334711313",
+          "kind": "crush",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              93,
+              "skill",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Lumi Million Ton Crush",
+            "damage": 12186.434774405387,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 10493.391683595213,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 124
+          }
+        }
+      ]
+    },
+    {
+      "id": "w29",
+      "wait": 29,
+      "version": "2.52.1",
+      "input": "options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(29); linnea attack;\n",
+      "samples": [
+        {
+          "exit": 0,
+          "seed": "5979705083267644538",
+          "kind": "crush",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "29"
+            ],
+            [
+              119,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Lumi Million Ton Crush",
+            "damage": 12186.434774405387,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 10493.391683595213,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 150
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "2022594977427033279",
+          "kind": "crush",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "29"
+            ],
+            [
+              119,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Lumi Million Ton Crush",
+            "damage": 12186.434774405387,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 10493.391683595213,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 150
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "3592941052634831206",
+          "kind": "crush",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "29"
+            ],
+            [
+              119,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Lumi Million Ton Crush",
+            "damage": 12186.434774405387,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 10493.391683595213,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 150
+          }
+        }
+      ]
+    },
+    {
+      "id": "w30",
+      "wait": 30,
+      "version": "2.52.1",
+      "input": "options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(30); linnea attack;\n",
+      "samples": [
+        {
+          "exit": 0,
+          "seed": "3117049960376011415",
+          "kind": "crush",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "30"
+            ],
+            [
+              120,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Lumi Million Ton Crush",
+            "damage": 12186.434774405387,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 10493.391683595213,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 151
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "11275561828048054921",
+          "kind": "crush",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "30"
+            ],
+            [
+              120,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Lumi Million Ton Crush",
+            "damage": 12186.434774405387,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 10493.391683595213,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 151
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "15368274810567191240",
+          "kind": "crush",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "30"
+            ],
+            [
+              120,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Lumi Million Ton Crush",
+            "damage": 12186.434774405387,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 10493.391683595213,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 151
+          }
+        }
+      ]
+    },
+    {
+      "id": "w31",
+      "wait": 31,
+      "version": "2.52.1",
+      "input": "options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(31); linnea attack;\n",
+      "samples": [
+        {
+          "exit": 0,
+          "seed": "6587791950336172364",
+          "kind": "crush",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "31"
+            ],
+            [
+              121,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Lumi Million Ton Crush",
+            "damage": 12186.434774405387,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 10493.391683595213,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 152
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "7404161341433895981",
+          "kind": "crush",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "31"
+            ],
+            [
+              121,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Lumi Million Ton Crush",
+            "damage": 12186.434774405387,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 10493.391683595213,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 152
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "5443528676242770198",
+          "kind": "crush",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "31"
+            ],
+            [
+              121,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Lumi Million Ton Crush",
+            "damage": 12186.434774405387,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 10493.391683595213,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 152
+          }
+        }
+      ]
+    },
+    {
+      "id": "w32",
+      "wait": 32,
+      "version": "2.52.1",
+      "input": "options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(32); linnea attack;\n",
+      "samples": [
+        {
+          "exit": 0,
+          "seed": "12279487140951307925",
+          "kind": "crush",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "32"
+            ],
+            [
+              122,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Lumi Million Ton Crush",
+            "damage": 12186.434774405387,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 10493.391683595213,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 153
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "6415806080625149012",
+          "kind": "crush",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "32"
+            ],
+            [
+              122,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Lumi Million Ton Crush",
+            "damage": 12186.434774405387,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 10493.391683595213,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 153
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "12020830436205622451",
+          "kind": "crush",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "32"
+            ],
+            [
+              122,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Lumi Million Ton Crush",
+            "damage": 12186.434774405387,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 10493.391683595213,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 153
+          }
+        }
+      ]
+    },
+    {
+      "id": "w33",
+      "wait": 33,
+      "version": "2.52.1",
+      "input": "options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(33); linnea attack;\n",
+      "samples": [
+        {
+          "exit": 0,
+          "seed": "2836994088917304935",
+          "kind": "crush",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "33"
+            ],
+            [
+              123,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Lumi Million Ton Crush",
+            "damage": 12186.434774405387,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 10493.391683595213,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 154
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "3344613888604720881",
+          "kind": "crush",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "33"
+            ],
+            [
+              123,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Lumi Million Ton Crush",
+            "damage": 12186.434774405387,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 10493.391683595213,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 154
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "8021832235196903512",
+          "kind": "crush",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "33"
+            ],
+            [
+              123,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Lumi Million Ton Crush",
+            "damage": 12186.434774405387,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 10493.391683595213,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 154
+          }
+        }
+      ]
+    },
+    {
+      "id": "w34",
+      "wait": 34,
+      "version": "2.52.1",
+      "input": "options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(34); linnea attack;\n",
+      "samples": [
+        {
+          "exit": 0,
+          "seed": "15959879934705245185",
+          "kind": "crush",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "34"
+            ],
+            [
+              124,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Lumi Million Ton Crush",
+            "damage": 12186.434774405387,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 10493.391683595213,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 155
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "9498208466564584887",
+          "kind": "crush",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "34"
+            ],
+            [
+              124,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Lumi Million Ton Crush",
+            "damage": 12186.434774405387,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 10493.391683595213,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 155
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "2627083125583796576",
+          "kind": "crush",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "34"
+            ],
+            [
+              124,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Lumi Million Ton Crush",
+            "damage": 12186.434774405387,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 10493.391683595213,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 155
+          }
+        }
+      ]
+    },
+    {
+      "id": "w35",
+      "wait": 35,
+      "version": "2.52.1",
+      "input": "options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(35); linnea attack;\n",
+      "samples": [
+        {
+          "exit": 1,
+          "error": "unexpected charges less than 0"
+        },
+        {
+          "exit": 1,
+          "error": "unexpected charges less than 0"
+        },
+        {
+          "exit": 1,
+          "error": "unexpected charges less than 0"
+        }
+      ]
+    },
+    {
+      "id": "w36",
+      "wait": 36,
+      "version": "2.52.1",
+      "input": "options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(36); linnea attack;\n",
+      "samples": [
+        {
+          "exit": 0,
+          "seed": "1136093321964068885",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "36"
+            ],
+            [
+              126,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 151
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "2360049305411777219",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "36"
+            ],
+            [
+              126,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 151
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "8748047191776945391",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "36"
+            ],
+            [
+              126,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 151
+          }
+        }
+      ]
+    },
+    {
+      "id": "w37",
+      "wait": 37,
+      "version": "2.52.1",
+      "input": "options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(37); linnea attack;\n",
+      "samples": [
+        {
+          "exit": 0,
+          "seed": "14055274681365685773",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "37"
+            ],
+            [
+              127,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 152
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "5904034806544457177",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "37"
+            ],
+            [
+              127,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 152
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "10400671009632290940",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "37"
+            ],
+            [
+              127,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 152
+          }
+        }
+      ]
+    },
+    {
+      "id": "w38",
+      "wait": 38,
+      "version": "2.52.1",
+      "input": "options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(38); linnea attack;\n",
+      "samples": [
+        {
+          "exit": 0,
+          "seed": "2261143088520334065",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "38"
+            ],
+            [
+              128,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 153
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "4953796396773740919",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "38"
+            ],
+            [
+              128,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 153
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "13597790302043509132",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "38"
+            ],
+            [
+              128,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 153
+          }
+        }
+      ]
+    },
+    {
+      "id": "w39",
+      "wait": 39,
+      "version": "2.52.1",
+      "input": "options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(39); linnea attack;\n",
+      "samples": [
+        {
+          "exit": 0,
+          "seed": "5036099036341620945",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "39"
+            ],
+            [
+              129,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 154
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "14173273672391965032",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "39"
+            ],
+            [
+              129,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 154
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "3343573246879432743",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "39"
+            ],
+            [
+              129,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 154
+          }
+        }
+      ]
+    },
+    {
+      "id": "w40",
+      "wait": 40,
+      "version": "2.52.1",
+      "input": "options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(40); linnea attack;\n",
+      "samples": [
+        {
+          "exit": 0,
+          "seed": "4782003280843710159",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "40"
+            ],
+            [
+              130,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 155
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "1283893308789353779",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "40"
+            ],
+            [
+              130,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 155
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "15939191305680445882",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "40"
+            ],
+            [
+              130,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 155
+          }
+        }
+      ]
+    },
+    {
+      "id": "w41",
+      "wait": 41,
+      "version": "2.52.1",
+      "input": "options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(41); linnea attack;\n",
+      "samples": [
+        {
+          "exit": 0,
+          "seed": "9098533298870575923",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "41"
+            ],
+            [
+              131,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 156
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "18309937025871617674",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "41"
+            ],
+            [
+              131,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 156
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "9090506709646012706",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "41"
+            ],
+            [
+              131,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 156
+          }
+        }
+      ]
+    },
+    {
+      "id": "attack",
+      "wait": 0,
+      "version": "b68daff",
+      "input": "options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea attack;\n",
+      "samples": [
+        {
+          "exit": 0,
+          "seed": "4895242863389568663",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 26
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "5577748646780007329",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 26
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "6594796930999100283",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 26
+          }
+        }
+      ]
+    },
+    {
+      "id": "skill",
+      "wait": 0,
+      "version": "b68daff",
+      "input": "options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:5;\n",
+      "samples": [
+        {
+          "exit": 0,
+          "seed": "18124844133084492221",
+          "kind": "crush",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              93,
+              "skill",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Lumi Million Ton Crush",
+            "damage": 12186.434774405387,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 10493.391683595213,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 124
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "16702197714639488311",
+          "kind": "crush",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              93,
+              "skill",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Lumi Million Ton Crush",
+            "damage": 12186.434774405387,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 10493.391683595213,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 124
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "14679571279615930796",
+          "kind": "crush",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              93,
+              "skill",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Lumi Million Ton Crush",
+            "damage": 12186.434774405387,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 10493.391683595213,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 124
+          }
+        }
+      ]
+    },
+    {
+      "id": "w29",
+      "wait": 29,
+      "version": "b68daff",
+      "input": "options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(29); linnea attack;\n",
+      "samples": [
+        {
+          "exit": 0,
+          "seed": "6375101938359966926",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "29"
+            ],
+            [
+              119,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 144
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "5685455164134890736",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "29"
+            ],
+            [
+              119,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 144
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "14212114505865333463",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "29"
+            ],
+            [
+              119,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 144
+          }
+        }
+      ]
+    },
+    {
+      "id": "w30",
+      "wait": 30,
+      "version": "b68daff",
+      "input": "options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(30); linnea attack;\n",
+      "samples": [
+        {
+          "exit": 0,
+          "seed": "12892382726186874611",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "30"
+            ],
+            [
+              120,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 145
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "7879258788342170964",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "30"
+            ],
+            [
+              120,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 145
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "1167452349007857629",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "30"
+            ],
+            [
+              120,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 145
+          }
+        }
+      ]
+    },
+    {
+      "id": "w31",
+      "wait": 31,
+      "version": "b68daff",
+      "input": "options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(31); linnea attack;\n",
+      "samples": [
+        {
+          "exit": 0,
+          "seed": "8046133568373391605",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "31"
+            ],
+            [
+              121,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 146
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "1135877555328096573",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "31"
+            ],
+            [
+              121,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 146
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "17308063567423896987",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "31"
+            ],
+            [
+              121,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 146
+          }
+        }
+      ]
+    },
+    {
+      "id": "w32",
+      "wait": 32,
+      "version": "b68daff",
+      "input": "options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(32); linnea attack;\n",
+      "samples": [
+        {
+          "exit": 0,
+          "seed": "4050247556472054577",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "32"
+            ],
+            [
+              122,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 147
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "15570973871473004851",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "32"
+            ],
+            [
+              122,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 147
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "6814523462564822201",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "32"
+            ],
+            [
+              122,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 147
+          }
+        }
+      ]
+    },
+    {
+      "id": "w33",
+      "wait": 33,
+      "version": "b68daff",
+      "input": "options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(33); linnea attack;\n",
+      "samples": [
+        {
+          "exit": 0,
+          "seed": "15204142623985796137",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "33"
+            ],
+            [
+              123,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 148
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "9087373654589014303",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "33"
+            ],
+            [
+              123,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 148
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "4941870337531832423",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "33"
+            ],
+            [
+              123,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 148
+          }
+        }
+      ]
+    },
+    {
+      "id": "w34",
+      "wait": 34,
+      "version": "b68daff",
+      "input": "options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(34); linnea attack;\n",
+      "samples": [
+        {
+          "exit": 0,
+          "seed": "25857175071155712",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "34"
+            ],
+            [
+              124,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 149
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "16623564014074245141",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "34"
+            ],
+            [
+              124,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 149
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "8307225287845189570",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "34"
+            ],
+            [
+              124,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 149
+          }
+        }
+      ]
+    },
+    {
+      "id": "w35",
+      "wait": 35,
+      "version": "b68daff",
+      "input": "options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(35); linnea attack;\n",
+      "samples": [
+        {
+          "exit": 0,
+          "seed": "16030931931909688452",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "35"
+            ],
+            [
+              125,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 150
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "16366553987723620093",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "35"
+            ],
+            [
+              125,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 150
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "14235919988594170260",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "35"
+            ],
+            [
+              125,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 150
+          }
+        }
+      ]
+    },
+    {
+      "id": "w36",
+      "wait": 36,
+      "version": "b68daff",
+      "input": "options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(36); linnea attack;\n",
+      "samples": [
+        {
+          "exit": 0,
+          "seed": "10926570409383568686",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "36"
+            ],
+            [
+              126,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 151
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "10250356580613913019",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "36"
+            ],
+            [
+              126,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 151
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "3095647007017038227",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "36"
+            ],
+            [
+              126,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 151
+          }
+        }
+      ]
+    },
+    {
+      "id": "w37",
+      "wait": 37,
+      "version": "b68daff",
+      "input": "options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(37); linnea attack;\n",
+      "samples": [
+        {
+          "exit": 0,
+          "seed": "6200503116762758163",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "37"
+            ],
+            [
+              127,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 152
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "1551977894074659660",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "37"
+            ],
+            [
+              127,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 152
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "3837674552734049909",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "37"
+            ],
+            [
+              127,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 152
+          }
+        }
+      ]
+    },
+    {
+      "id": "w38",
+      "wait": 38,
+      "version": "b68daff",
+      "input": "options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(38); linnea attack;\n",
+      "samples": [
+        {
+          "exit": 0,
+          "seed": "12614606754357093206",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "38"
+            ],
+            [
+              128,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 153
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "11404079067336982286",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "38"
+            ],
+            [
+              128,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 153
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "8576914620032966527",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "38"
+            ],
+            [
+              128,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 153
+          }
+        }
+      ]
+    },
+    {
+      "id": "w39",
+      "wait": 39,
+      "version": "b68daff",
+      "input": "options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(39); linnea attack;\n",
+      "samples": [
+        {
+          "exit": 0,
+          "seed": "795319408632722172",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "39"
+            ],
+            [
+              129,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 154
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "2600687941189559270",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "39"
+            ],
+            [
+              129,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 154
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "8235329100152455310",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "39"
+            ],
+            [
+              129,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 154
+          }
+        }
+      ]
+    },
+    {
+      "id": "w40",
+      "wait": 40,
+      "version": "b68daff",
+      "input": "options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(40); linnea attack;\n",
+      "samples": [
+        {
+          "exit": 0,
+          "seed": "542986901266002318",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "40"
+            ],
+            [
+              130,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 155
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "9583041062522981081",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "40"
+            ],
+            [
+              130,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 155
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "5068811746385421693",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "40"
+            ],
+            [
+              130,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 155
+          }
+        }
+      ]
+    },
+    {
+      "id": "w41",
+      "wait": 41,
+      "version": "b68daff",
+      "input": "options iteration=1 duration=8 workers=1;\nlinnea char lvl=90/90 cons=0 talent=9,9,9;\nlinnea add weapon=\"huntersbow\" refine=1 lvl=90/90;\nlinnea add stats cr=-0.242;\ntarget lvl=100 resist=0.1;\nactive linnea;\nlinnea skill:4; wait(41); linnea attack;\n",
+      "samples": [
+        {
+          "exit": 0,
+          "seed": "12726584911589077193",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "41"
+            ],
+            [
+              131,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 156
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "12167784603907647368",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "41"
+            ],
+            [
+              131,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 156
+          }
+        },
+        {
+          "exit": 0,
+          "seed": "4345487202532157911",
+          "kind": "normal",
+          "actions": [
+            [
+              1,
+              "skill",
+              ""
+            ],
+            [
+              45,
+              "skill",
+              ""
+            ],
+            [
+              61,
+              "skill",
+              ""
+            ],
+            [
+              77,
+              "skill",
+              ""
+            ],
+            [
+              90,
+              "wait",
+              "41"
+            ],
+            [
+              131,
+              "attack",
+              ""
+            ]
+          ],
+          "hit": {
+            "abil": "Normal 0",
+            "damage": 171.54733184231893,
+            "is_crit": false,
+            "cr": 0,
+            "base_dmg": 391.2483006930081,
+            "bonus_dmg": 0,
+            "em": 45.344707830000004,
+            "flat_def": 0,
+            "frame": 156
+          }
+        }
+      ]
+    }
+  ]
+}
