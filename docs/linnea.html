@@ -197,12 +197,12 @@ video{width:100%;display:block;aspect-ratio:16/9;max-height:80vh}
   .lang{padding-left:15px}
 }
 @media(max-width:620px){
-  nav{min-height:51px;padding:0 14px}
+  nav{min-height:51px;padding:5px 14px;flex-wrap:wrap;gap:0 10px}
   .brand{font-size:16px;gap:7px}
   .brand svg{width:22px}
-  .navright,.lang{gap:10px}
+  .navright{gap:10px;white-space:nowrap}
+  .navright>a,.navright button{display:flex;align-items:center;min-height:36px}
   .lang{font-size:12px;padding-left:10px;gap:6px}
-  .git{display:none}
   .group{gap:6px}.group b{font-size:13px}
   .workspace{padding:14px 13px 0}
   h1{font-size:21px;margin:9px 0 6px}
@@ -237,8 +237,14 @@ video{width:100%;display:block;aspect-ratio:16/9;max-height:80vh}
   #totals{grid-template-columns:18% repeat(5,1fr)}
   footer{font-size:11px}
 }
+@media(max-width:410px){
+  nav{padding-inline:10px;column-gap:6px}
+  .brand{gap:5px}
+  #film{font-size:12px;gap:4px}
+  .navright{gap:8px}
+  .lang{padding-left:8px}
+}
 @media(max-width:375px){
-  #film{font-size:11px;gap:3px}
   .brand svg{display:none}
   .group svg{width:15px}
   .group{gap:2px}

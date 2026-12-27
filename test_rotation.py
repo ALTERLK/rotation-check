@@ -39,6 +39,13 @@ def test_rederive_saved_verdict(v, k):
 def test_published_report_matches_archive():
     page = (ROOT / "docs" / "index.html").read_text(encoding="utf8")
     assert page == server.render(True)
+    url = "https://alterlk.github.io/rotation-check/"
+    assert page.count('name="description"') == 1
+    assert f'rel="canonical" href="{url}"' in page
+    assert f'property="og:image" content="{url}social-preview.png"' in page
+    assert 'name="twitter:card" content="summary_large_image"' in page
+    assert "<noscript>" in page and "https://github.com/ALTERLK/rotation-check" in page
+    assert (ROOT / "docs/social-preview.png").read_bytes().startswith(b"\x89PNG")
     assert all(
         tag not in page for tag in ("__MATRIX__", "__STYLE__", "__SCRIPT__", "__TEXT__")
     )

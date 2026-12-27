@@ -3,10 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="对照五个 gcsim 版本的 24 个战斗场景，逐帧复核命中、增益与伤害。Compare frame-level combat regressions across five gcsim releases.">
+  <meta name="description" content="逐帧对照 5 个 gcsim 模拟器版本的 24 个战斗场景，查看命中、增益和伤害差异，追溯到原始日志。">
+  <link rel="canonical" href="https://alterlk.github.io/rotation-check/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Rotation Check · 战斗数值回归">
+  <meta property="og:description" content="逐帧对照 5 个 gcsim 模拟器版本的 24 个战斗场景，查看命中、增益和伤害差异，追溯到原始日志。">
+  <meta property="og:url" content="https://alterlk.github.io/rotation-check/">
+  <meta property="og:image" content="https://alterlk.github.io/rotation-check/social-preview.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="同在第 176 帧命中，切换角色后的重击伤害由 537.20 降到 378.91，未开大的对照组伤害不变。">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="color-scheme" content="light">
   <title>Rotation Check · 战斗数值回归</title>
   <style>__STYLE__</style>
+  <noscript><style>main{display:block}main>aside,main>.workspace,.lang{display:none}</style></noscript>
 </head>
 <body>
   <header class="topbar">
@@ -27,6 +38,14 @@
     </nav>
   </header>
   <main>
+    <noscript>
+      <section class="workspace">
+        <h1>同在第 176 帧命中，重击伤害为什么少了 158.29？</h1>
+        <p>烟绯开大后切人，再切回重击。gcsim v2.51.0 保留了离场前的增益，伤害为 537.20。v2.52.0 清除了增益，伤害降至 378.91。</p>
+        <p class="study">报告对照 5 个模拟器版本的 24 个场景。结果仅反映模拟器行为，不能直接推断正式游戏表现。</p>
+        <p class="study">启用 JavaScript 可逐帧查看，或<a href="https://github.com/ALTERLK/rotation-check">查阅源码与日志 ↗</a>。</p>
+      </section>
+    </noscript>
     <aside>
       <div class="asideTitle between"><strong data-t="library"></strong><span id="count"></span></div>
       <div id="cases"></div>
