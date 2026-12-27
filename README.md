@@ -2,7 +2,9 @@
 
 **中文**　[English](README.en.md)
 
-面向《原神》社区模拟器 [gcsim](https://github.com/genshinsim/gcsim) 的战斗数值回归工具。用 **24 个场景**在 **5 个发布版本**中回放同一套操作，逐帧对比命中和伤害，复现了 **4 个已修复的问题**。
+**同一套操作，同在第 176 帧命中。为什么一个版本打出 537.20，另一个只有 378.91？**
+
+[从这次重击开始逐帧查看](https://alterlk.github.io/rotation-check/?case=Y1)。Rotation Check 在《原神》社区模拟器 [gcsim](https://github.com/genshinsim/gcsim) 的 **5 个发布版本**上回放 **24 个场景**，复现了 **4 个已修复的问题**。这里展示的是模拟器版本之间的差异，不能直接推断正式游戏的表现。
 
 **[打开交互报告](https://alterlk.github.io/rotation-check/)**　·　[观看 38 秒演示](https://alterlk.github.io/rotation-check/?lang=zh#video)　·　[莉奈娅时序实验](https://alterlk.github.io/rotation-check/linnea.html)　·　[下载 MP4](https://raw.githubusercontent.com/ALTERLK/rotation-check/main/docs/media/walkthrough-zh.mp4)　·　[查看实测数据](evidence/report.json)
 

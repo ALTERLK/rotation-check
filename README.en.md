@@ -2,7 +2,9 @@
 
 [简体中文](README.md)　**English**
 
-Rotation Check tests [gcsim](https://github.com/genshinsim/gcsim), a community combat simulator for Genshin Impact. It replays **24 scenarios across five releases** and reproduces four historical defects. Compare individual hits to see where damage calculations diverge.
+**Same rotation, same hit on frame 176. Why does one release report 537.20 damage and the other 378.91?**
+
+[Step through the charged attack](https://alterlk.github.io/rotation-check/?lang=en&case=Y1). Rotation Check replays **24 scenarios across five releases** of [gcsim](https://github.com/genshinsim/gcsim), a community combat simulator for Genshin Impact. It reproduces four historical defects. These comparisons describe simulator behaviour. In-game behaviour requires separate testing.
 
 **[Explore the report](https://alterlk.github.io/rotation-check/?lang=en)** · [Watch the 38-second walkthrough](https://alterlk.github.io/rotation-check/?lang=en#video) · [Linnea timing study](https://alterlk.github.io/rotation-check/linnea.html?lang=en) · [Download the MP4](https://raw.githubusercontent.com/ALTERLK/rotation-check/main/docs/media/walkthrough-en.mp4) · [View the results](evidence/report.json)
 
