@@ -1,18 +1,16 @@
 # Rotation Check
 
-**中文**　[English](README.en.md)
+[English](README.en.md)
 
-**同一套操作，同在第 176 帧命中。为什么一个版本打出 537.20，另一个只有 378.91？**
+Rotation Check 是《原神》社区模拟器 [gcsim](https://github.com/genshinsim/gcsim) 的回归测试。它在 5 个发布版本上回放 24 个场景，检查离场增益、岩脊、暴击边界和属性变化对伤害的影响，复现了 4 个已修复的问题。这里比较的是模拟器的各个版本，不能直接推断正式游戏的表现。
 
-[从这次重击开始逐帧查看](https://alterlk.github.io/rotation-check/?case=Y1)。Rotation Check 在《原神》社区模拟器 [gcsim](https://github.com/genshinsim/gcsim) 的 **5 个发布版本**上回放 **24 个场景**，复现了 **4 个已修复的问题**。这里展示的是模拟器版本之间的差异，不能直接推断正式游戏的表现。
-
-**[打开交互报告](https://alterlk.github.io/rotation-check/)**　·　[观看 38 秒演示](https://alterlk.github.io/rotation-check/?lang=zh#video)　·　[莉奈娅时序实验](https://alterlk.github.io/rotation-check/linnea.html)　·　[下载 MP4](https://raw.githubusercontent.com/ALTERLK/rotation-check/main/docs/media/walkthrough-zh.mp4)　·　[查看实测数据](evidence/report.json)
+[交互报告](https://alterlk.github.io/rotation-check/)可以逐次查看每个命中。例如[烟绯的这次重击](https://alterlk.github.io/rotation-check/?case=Y1)：同一套操作，两个版本都在第 176 帧命中，v2.51.0 打出 537.20，修复后的 v2.52.0 是 378.91。另有 [38 秒演示](https://alterlk.github.io/rotation-check/?lang=zh#video)（[下载 MP4](https://raw.githubusercontent.com/ALTERLK/rotation-check/main/docs/media/walkthrough-zh.mp4)）。实测数据在 [evidence/report.json](evidence/report.json)。
 
 [![Rotation Check 中文演示。烟绯离场后，两个版本在第 176 帧打出不同的重击伤害。](docs/media/report-zh.png)](https://alterlk.github.io/rotation-check/?case=Y1)
 
 打开报告后，先点时间轴下方的 **F25 元素爆发**，再点 **F176 重击**。也可以用左右方向键逐次切换命中事件。
 
-## 同一发重击，为什么多出 158.29 点伤害？
+## 示例：烟绯离场后增益没有清除
 
 烟绯施放元素爆发，切到温迪普攻一次，再切回烟绯重击。两个版本都在第 176 帧命中，基础伤害相同，也都没有暴击。差异来自离场后仍然生效的重击增伤。
 
@@ -24,7 +22,7 @@
 
 Y1 的伤害加成从 **75.8% 回落到 24.0%**。Y4 排除了基础伤害变化，Y5 说明修复后留场增益依然生效。对照[上游修复 #3302](https://github.com/genshinsim/gcsim/pull/3302)，旧版在离场时清理的是全局状态，角色自身的增益仍在。
 
-[旧版逐帧日志](evidence/samples/2.51.0/Y1.json)　·　[修复版逐帧日志](evidence/samples/2.52.0/Y1.json)　·　[未开大对照](evidence/samples/2.52.0/Y4.json)
+逐帧日志：[旧版](evidence/samples/2.51.0/Y1.json)、[修复版](evidence/samples/2.52.0/Y1.json)、[未开大对照](evidence/samples/2.52.0/Y4.json)。
 
 ## 四个历史问题，五个发布版本
 
@@ -42,11 +40,9 @@ Y1 的伤害加成从 **75.8% 回落到 24.0%**。Y4 排除了基础伤害变化
 
 这些用例依据社区模拟器的已知修复设计。结果仅适用于所列输入，不能据此推断正式游戏客户端存在相同问题，或估计新缺陷的检出率。
 
-## 莉奈娅的普攻会被判成战技吗？
+## 莉奈娅的普攻时序
 
-[打开时序对照表](https://alterlk.github.io/rotation-check/linnea.html)　·　[实验代码](boundary.py)　·　[每轮记录](evidence/linnea/results.json)
-
-莉奈娅连续施放四次战技后，改变最后一次普攻前的等待值。三个构建各跑 13 个连续取值和 2 个对照，每项重复 3 次。
+莉奈娅连续施放四次战技后，改变最后一次普攻前的等待值，看这次普攻会不会被判成战技。结果见[时序对照表](https://alterlk.github.io/rotation-check/linnea.html)和[每轮记录](evidence/linnea/results.json)，实验代码是 [boundary.py](boundary.py)。三个构建各跑 13 个连续取值和 2 个对照，每项重复 3 次。
 
 | 模拟器构建 | wait(34) | wait(35) | wait(36) |
 |---|---|---|---|
@@ -115,6 +111,8 @@ python run.py matrix --repeat 3 --raw
 
 修改 [界面源码](web/) 或存档后，运行 `python server.py --export` 更新静态报告。GitHub Pages 只展示存档，不连接数据库或执行模拟器。
 
-[上游仓库](https://github.com/genshinsim/gcsim)　·　[命令行文档](https://docs.gcsim.app/reference/cli/)　·　[配置语法](https://docs.gcsim.app/reference/config/)
+gcsim 的用法见它的[命令行文档](https://docs.gcsim.app/reference/cli/)和[配置语法](https://docs.gcsim.app/reference/config/)。
 
-本仓库提供测试用例、判定逻辑和报告界面。模拟器实现和历史修复归 gcsim 社区贡献者所有。测试仅调用社区模拟器，无需游戏账号或客户端。
+## 许可证
+
+本仓库的测试用例、判定逻辑和报告界面使用 [MIT 许可证](LICENSE)。模拟器实现和历史修复归 gcsim 社区贡献者所有。测试仅调用社区模拟器，无需游戏账号或客户端。
