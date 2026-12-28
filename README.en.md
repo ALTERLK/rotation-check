@@ -2,7 +2,7 @@
 
 [简体中文](README.md)
 
-Rotation Check is a set of regression tests for [gcsim](https://github.com/genshinsim/gcsim), a community combat simulator for Genshin Impact. It replays 24 scenarios on five releases and reproduces four defects that have since been fixed. The comparisons describe the simulator. In-game behaviour needs separate testing.
+Rotation Check is a set of regression tests for [gcsim](https://github.com/genshinsim/gcsim), a community combat simulator for Genshin Impact. It replays 24 scenarios on five releases, checks how off-field buffs, geo constructs, crit boundaries and stat changes affect damage, and reproduces four defects that have since been fixed. The comparisons describe the simulator. In-game behaviour needs separate testing.
 
 The [report](https://alterlk.github.io/rotation-check/?lang=en) lets you step through every hit. In [this charged attack](https://alterlk.github.io/rotation-check/?lang=en&case=Y1), the same rotation lands on frame 176 in both versions: v2.51.0 reports 537.20 damage and v2.52.0, with the fix, 378.91. There is also a [38-second walkthrough](https://alterlk.github.io/rotation-check/?lang=en#video) ([MP4](https://raw.githubusercontent.com/ALTERLK/rotation-check/main/docs/media/walkthrough-en.mp4)). The raw results are in [evidence/report.json](evidence/report.json).
 
