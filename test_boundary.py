@@ -11,7 +11,13 @@ def read():
 
 def test_archive_integrity_and_render():
     assert lab.check() == (132, 3)
-    assert (lab.ROOT / "docs/linnea.html").read_text(encoding="utf8") == lab.render()
+    page = (lab.ROOT / "docs/linnea.html").read_text(encoding="utf8")
+    assert page == lab.render()
+    url = "https://alterlk.github.io/rotation-check/"
+    assert page.count('rel="icon"') == page.count('name="description"') == 1
+    assert f'rel="canonical" href="{url}linnea.html"' in page
+    assert f'property="og:image" content="{url}linnea-preview.png"' in page
+    assert (lab.ROOT / "docs/linnea-preview.png").read_bytes().startswith(b"\x89PNG")
 
 
 def test_transition_is_bracketed_by_complete_runs():

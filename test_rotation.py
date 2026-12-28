@@ -42,6 +42,7 @@ def test_published_report_matches_archive():
     url = "https://alterlk.github.io/rotation-check/"
     assert page.count('name="description"') == 1
     assert f'rel="canonical" href="{url}"' in page
+    assert page.count('rel="icon"') == 1
     assert f'property="og:image" content="{url}social-preview.png"' in page
     assert 'name="twitter:card" content="summary_large_image"' in page
     assert "<noscript>" in page and "https://github.com/ALTERLK/rotation-check" in page
