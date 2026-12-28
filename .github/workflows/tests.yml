@@ -28,6 +28,7 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - run: python -m pytest -q
       - name: Published pages match their sources
+        shell: bash
         run: |
           python server.py --export
           python boundary.py --export
