@@ -89,7 +89,7 @@ aside{background:#f5f5f2;border-right:1px solid var(--rule);min-height:calc(100v
 .release .axis{font:13px var(--mono)}
 .plot{position:relative;height:100%;min-width:0}
 .ruler{height:28px}
-.ruler .axis,.tick{font-size:11px;color:var(--faint);align-self:start}
+.ruler .axis,.tick{font-size:12px;color:var(--faint);align-self:start}
 .tick{position:absolute;top:0;transform:translateX(-50%)}
 .tick:after{position:absolute;top:18px;left:50%;height:121px;width:1px;content:"";background:#414c5273}
 .minor{color:transparent}
@@ -222,10 +222,9 @@ video{width:100%;display:block;aspect-ratio:16/9;max-height:80vh}
   #timeline{--axis:58px;margin:18px -3px}
   #instructions{display:none}
   #wave{padding:13px 14px 3px 10px}
-  .release .axis,.axis,.tick{font-size:11px}
-  .segment{padding:0 4px;gap:5px;font-size:11px}
-  .segment strong,.mark span{font-size:11px}
-  .mark span{left:17px;padding:2px 3px}
+  .release .axis,.axis{font-size:12px}
+  .segment{padding:0 4px;gap:5px}
+  .mark span{left:17px;padding:2px 3px;font-size:12px}
   .mark.left span{right:17px}
   #events{padding:0 3px}
   #events button{padding:9px;gap:4px}
@@ -237,16 +236,14 @@ video{width:100%;display:block;aspect-ratio:16/9;max-height:80vh}
   .versions{gap:4px}
   select{padding:4px 0;font-size:12px}
   .hits{table-layout:auto}
-  .hits td,.hits th{padding:8px 2px;font-size:11px}
-  .hits td{font-size:12px}
-  .hits td:last-child{font-size:11px}
+  .hits td,.hits th{padding:8px 2px}
+  .hits td,.hits th,.hits td:last-child{font-size:12px}
   .trail,#reference{gap:4px 9px}
   .pair{grid-template-columns:1fr;padding:12px}
-  #matrix th,#totals,#matrix button{font-size:11px}
+  #matrix th,#totals,#matrix button{font-size:12px}
   #matrix td{padding:1px}
   #matrix th:first-child{width:18%}
   #totals{grid-template-columns:18% repeat(5,1fr)}
-  footer{font-size:11px}
 }
 @media(max-width:410px){
   nav{padding-inline:10px;column-gap:6px}
@@ -259,7 +256,6 @@ video{width:100%;display:block;aspect-ratio:16/9;max-height:80vh}
   .brand svg{display:none}
   .group svg{width:15px}
   .group{gap:2px}
-  .hits td,.hits th,#matrix th,#totals{font-size:10px}
 }
 </style>
   <noscript><style>main{display:block}main>aside,main>.workspace,.lang{display:none}</style></noscript>
