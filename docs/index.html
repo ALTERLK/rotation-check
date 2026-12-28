@@ -7119,7 +7119,7 @@ function details(){
   selectHit(Math.max(0,index));
   const ref=$("reference");
   if(row.ref){
-    const compare=rowAt(left,row.ref),btn=el("button",t("ref")+" "+row.ref+"　"+nameOf(compare)+" ↗");
+    const compare=rowAt(left,row.ref),btn=el("button",t("ref")+" "+row.ref+tr("：",": ")+nameOf(compare)+" ↗");
     btn.onclick=()=>switchCase(row.ref);
     const a=metric(compare)[0],b=metric(rowAt(right,row.ref))[0];
     ref.replaceChildren(btn,el("span",tr("伤害 ","DMG ")+(a===b?a:a+" → "+b)));
@@ -7142,7 +7142,7 @@ function paint(){
   $("en").setAttribute("aria-pressed",!!lang);
   $("mode").textContent=t(offline?"mode":"live");
   $("home").href=tr("?","?lang=en");
-  $("lab").textContent=tr("补充实验　莉奈娅战技重施的时间边界 →","Further study　Linnea’s recast timing →");
+  $("lab").textContent=tr("补充实验：莉奈娅战技重施的时间边界 →","Further study: Linnea’s recast timing →");
   $("lab").href=(hosted?"./":"https://alterlk.github.io/rotation-check/")+"linnea.html?lang="+tr("zh","en");
   $("more").textContent=t($("raw").hidden?"more":"less");
   for(const [tag,key] of Object.entries({old:"left",new:"right",swap:"flip",film:"watch",close:"close",ver:"version"})){
@@ -7209,7 +7209,7 @@ async function review(id){
   activeJob=id;
   const result=await api("/api/runs/"+id),box=$("review");
   if(activeJob!==id)return result.state;
-  box.replaceChildren(el("p","v"+result.version+"　"+result.state+(result.error_text?"　"+result.error_text:"")));
+  box.replaceChildren(el("p",["v"+result.version,result.state,result.error_text].filter(Boolean).join(" · ")));
   if(result.result){
     const rows=result.result.rows;
     const changed=rows.filter(x=>{
@@ -7220,7 +7220,7 @@ async function review(id){
       result.failed+" failures. "+changed.length+" scenarios differ in verdict, key frame or damage from the archive.")));
     for(const row of rows){
       const d=el("details");
-      d.append(el("summary",row.id+"　"+nameOf(row)+"　"+t(row.pass?"ok":"fail")),card(result.version,row,rows.find(x=>x.id===row.ref)));
+      d.append(el("summary",[row.id,nameOf(row),t(row.pass?"ok":"fail")].join(" · ")),card(result.version,row,rows.find(x=>x.id===row.ref)));
       box.append(d);
     }
   }
@@ -7229,7 +7229,7 @@ async function review(id){
 async function refresh(){
   const items=await api("/api/runs");
   $("runs").replaceChildren(...items.map(row=>{
-    const b=el("button","v"+row.version+"　"+row.created_at.slice(0,19).replace("T"," ")+"　"+row.state);
+    const b=el("button",["v"+row.version,row.created_at.slice(0,19).replace("T"," "),row.state].join(" · "));
     b.onclick=()=>review(row.id).catch(fail);return b;
   }));
 }
