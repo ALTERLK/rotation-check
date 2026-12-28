@@ -387,6 +387,7 @@ function paint(){
   $("zh").setAttribute("aria-pressed",!lang);
   $("en").setAttribute("aria-pressed",!!lang);
   $("mode").textContent=t(offline?"mode":"live");
+  $("home").href=tr("?","?lang=en");
   $("lab").textContent=tr("补充实验　莉奈娅战技重施的时间边界 →","Further study　Linnea’s recast timing →");
   $("lab").href=(hosted?"./":"https://alterlk.github.io/rotation-check/")+"linnea.html?lang="+tr("zh","en");
   $("more").textContent=t($("raw").hidden?"more":"less");

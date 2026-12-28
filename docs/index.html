@@ -267,7 +267,7 @@ video{width:100%;display:block;aspect-ratio:16/9;max-height:80vh}
 <body>
   <header class="topbar">
     <nav>
-      <a class="brand" href="?" aria-label="Rotation Check">
+      <a class="brand" id="home" href="?" aria-label="Rotation Check">
         <svg width="29" height="26" viewBox="0 0 29 26" fill="none" aria-hidden="true">
           <path d="M1 2h11L5 13l7 11H1M28 2H17l7 11-7 11h11" stroke="currentColor" stroke-width="2.5"/>
           <path fill="#FFB444" d="M14.5 5.5 19 13l-4.5 7.5L10 13z"/>
@@ -7141,6 +7141,7 @@ function paint(){
   $("zh").setAttribute("aria-pressed",!lang);
   $("en").setAttribute("aria-pressed",!!lang);
   $("mode").textContent=t(offline?"mode":"live");
+  $("home").href=tr("?","?lang=en");
   $("lab").textContent=tr("补充实验　莉奈娅战技重施的时间边界 →","Further study　Linnea’s recast timing →");
   $("lab").href=(hosted?"./":"https://alterlk.github.io/rotation-check/")+"linnea.html?lang="+tr("zh","en");
   $("more").textContent=t($("raw").hidden?"more":"less");
